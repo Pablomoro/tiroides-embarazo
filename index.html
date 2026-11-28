@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thyroid physiology in pregnancy: mother, placenta and fetus</title>
+<meta name="description" content="Interactive teaching resource on maternal, placental and fetal thyroid physiology, week by week, based on the academic literature and the ATA 2026 guidelines.">
+<link rel="canonical" href="https://pablomoro.github.io/tiroides-embarazo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thyroid physiology in pregnancy: mother, placenta and fetus">
+<meta property="og:description" content="Interactive teaching resource on maternal, placental and fetal thyroid physiology, week by week, based on the academic literature and the ATA 2026 guidelines.">
+<meta property="og:url" content="https://pablomoro.github.io/tiroides-embarazo/">
+<meta property="og:image" content="https://pablomoro.github.io/tiroides-embarazo/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Carola Goecke, Pablo Moore">
+<meta name="license" content="CC BY-NC-ND 4.0">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Plan: tres compartimentos (madre | placenta | feto) como escena central, gobernada por un control de edad gestacional fijo arriba; debajo, lecturas, curvas y calendario de tejidos comparten el mismo cursor. */
+:root{
+  --bg:#f2f4f6; --surface:#ffffff; --ink:#16202b; --muted:#5b6978; --line:#d4dbe2;
+  --mat:#b34a5c; --fet:#0f8a86; --plac:#7a4a8f;
+  --t4:#d58600; --t3:#d4452a; --iod:#4f5bd5; --hcg:#cf3f96; --tsh:#3d78b3;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f151b; --surface:#172029; --ink:#e6ecf1; --muted:#93a2b0; --line:#2a3641;
+    --mat:#e58596; --fet:#3fc4bd; --plac:#bd90d6;
+    --t4:#f2b03a; --t3:#ff7a5c; --iod:#929cff; --hcg:#f272c0; --tsh:#7fb4e8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#172029; --ink:#e6ecf1; --muted:#93a2b0; --line:#2a3641;
+  --mat:#e58596; --fet:#3fc4bd; --plac:#bd90d6;
+  --t4:#f2b03a; --t3:#ff7a5c; --iod:#929cff; --hcg:#f272c0; --tsh:#7fb4e8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{padding:28px 0 14px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.meta{margin:0 0 6px}
+.byline{margin:0 0 12px;font-size:14px;color:var(--ink);line-height:1.45}
+.deck{color:var(--muted);max-width:68ch;margin:0}
+h2{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+h3{font-size:14px;font-weight:600;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
+section{margin:34px 0}
+
+/* control */
+.ctrl{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.ctrl .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:10px;padding-bottom:10px}
+.wk{font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:15ch}
+.wk b{font-size:22px;font-weight:500}
+.wk span{color:var(--muted);font-size:12px;display:block}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--muted)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--fet);outline-offset:2px}
+#play{min-width:11ch;background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:500}
+.slide{flex:1 1 320px;display:flex;flex-direction:column;gap:2px}
+input[type=range]{width:100%;accent-color:var(--fet);margin:0}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:3px 9px;font-family:var(--mono);font-size:12px}
+
+/* escena */
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;margin-top:20px}
+.stage svg{display:block;width:100%;min-width:720px;height:auto}
+.zone-m{fill:color-mix(in srgb,var(--mat) 9%,var(--surface))}
+.zone-p{fill:color-mix(in srgb,var(--plac) 13%,var(--surface))}
+.zone-f{fill:color-mix(in srgb,var(--fet) 9%,var(--surface))}
+.zt{font-family:var(--display);font-size:19px;font-weight:600}
+.lb{font-size:12px;fill:var(--ink)}
+.lbs{font-size:11px;fill:var(--muted)}
+.mid{text-anchor:middle}
+.org-m{fill:color-mix(in srgb,var(--mat) 35%,var(--surface));stroke:var(--mat);stroke-width:1.5}
+.org-f{fill:color-mix(in srgb,var(--fet) 30%,var(--surface));stroke:var(--fet);stroke-width:1.5}
+.org-p{fill:color-mix(in srgb,var(--plac) 30%,var(--surface));stroke:var(--plac);stroke-width:1.5}
+.cell{fill:color-mix(in srgb,var(--plac) 20%,var(--surface));stroke:var(--plac);stroke-width:1.6}
+.soma{fill:var(--surface);stroke:var(--fet);stroke-width:1.8;stroke-linejoin:round}
+.cp{fill:none;stroke:var(--fet);stroke-width:1.6;stroke-linecap:round}
+.cx3{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 4;opacity:.3}
+.glow{fill:color-mix(in srgb,var(--fet) 30%,var(--surface));pointer-events:none}
+.howto{margin:0;padding:0 14px 12px;font-size:13px;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
+.gate{fill:var(--surface);stroke:var(--plac);stroke-width:1.5}
+.p-t4{fill:var(--t4)} .p-t4f{fill:var(--t4);stroke:var(--fet);stroke-width:2.2}
+.p-t3{fill:var(--t3)} .p-rt3{fill:var(--muted)} .p-i{fill:var(--iod)}
+.p-hcg{fill:var(--hcg)} .p-tsh{fill:var(--tsh)} .p-tshf{fill:var(--tsh);stroke:var(--fet);stroke-width:1.3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* lecturas */
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.read{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--line)}
+.read.m{border-top-color:var(--mat)} .read.p{border-top-color:var(--plac)} .read.f{border-top-color:var(--fet)}
+.read dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:0;font-size:13.5px}
+.read dt{color:var(--muted)} .read dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.origin{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.bar{height:10px;border-radius:5px;background:var(--fet);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--mat)}
+
+/* ahora + curvas */
+.two{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+#now h3{font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:10px}
+#now ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 20px}
+#now li{padding-left:12px;border-left:3px solid var(--line)}
+#now li.m{border-color:var(--mat)} #now li.p{border-color:var(--plac)} #now li.f{border-color:var(--fet)}
+#now li b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .ax{stroke:var(--line);stroke-width:1}
+.chart text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.chart path{fill:none;stroke-width:2}
+.chart .cur{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.chart .ylab{font-size:10.5px;fill:var(--muted)}
+.axnote{font-size:11.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.key i{display:inline-block;width:16px;height:0;border-top:2.5px solid;margin-right:5px;vertical-align:middle}
+.key i.d{border-top-style:dashed}
+.key i.a{height:9px;border:0;opacity:.3;vertical-align:-1px}
+
+/* calendario */
+.gantt{--cur:0;display:grid;gap:7px}
+.grow{display:grid;grid-template-columns:210px 1fr;gap:12px;align-items:center}
+.grow .nm{font-size:13.5px}
+.grow .nm small{display:block;color:var(--muted);font-size:12px}
+.trk{position:relative;height:22px;background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:4px}
+.trk .b{position:absolute;top:3px;bottom:3px;border-radius:3px;background:var(--fet);opacity:.85}
+.trk .b.open{border-radius:3px 0 0 3px;background:linear-gradient(90deg,var(--fet) 70%,transparent)}
+.trk::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc(var(--cur)*100%);width:2px;background:var(--ink)}
+.trk.src .b{top:0;bottom:0;border-radius:4px;opacity:1;background:linear-gradient(90deg,var(--mat) 0 19%,color-mix(in srgb,var(--mat) 45%,var(--fet)) 55%,color-mix(in srgb,var(--mat) 25%,var(--fet)) 100%)}
+.gax{display:grid;grid-template-columns:210px 1fr;gap:12px}
+.gax div{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+h3.sh{font-family:var(--display);font-size:18px;font-weight:600;margin:26px 0 8px}
+.grid3 .card p{margin:0;font-size:13.5px}
+.grid3 .card p+p{margin-top:6px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 28px;margin:0;padding:0;list-style:none}
+.facts li{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.facts b{font-family:var(--mono);font-weight:500;color:var(--mat)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:500}
+table{min-width:760px}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;border-top:0}
+.grp th{border-top:1px solid var(--line);padding-top:16px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 9px;border:1.5px solid;white-space:nowrap}
+.yes{color:var(--fet)} .lim{color:var(--t4)} .no{color:var(--muted)}
+.refs{font-size:13px;color:var(--muted);padding-left:18px}
+.refs li{margin:3px 0}
+footer{color:var(--muted);font-size:12.5px;padding:8px 0 18px}
+.lic{border-top:1px solid var(--line);margin-top:10px;padding:14px 0 44px;color:var(--muted);font-size:12.5px;line-height:1.55}
+.lic p{margin:0 0 7px}
+.lic .cc{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;border:1px solid var(--line);border-radius:5px;padding:1px 7px;margin-right:4px}
+.lic .cita{font-family:var(--mono);font-size:11.5px;color:var(--ink);opacity:.8;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:block;margin-top:4px;word-break:break-word}
+@media (max-width:820px){
+  .two,.grid3,.facts,.charts,#now ul{grid-template-columns:1fr}
+  .reads{grid-template-columns:1fr}
+  .grow,.gax{grid-template-columns:1fr;gap:3px}
+  .gax div:first-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){#pt{display:none}}
+/* texto justificado en todo el documento */
+body{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
+p,li,td,footer,.origin{text-align:justify}
+h1,h2,h3,th,.nm,.key,.pill,.chips,.cita,.byline,button,select,label{hyphens:manual;-webkit-hyphens:manual}
+.byline,.cita{text-align:left}
+.tpl td:first-child,.tpl td:nth-child(3){text-align:left}
+.tpl td:first-child{hyphens:manual;-webkit-hyphens:manual}
+.glos{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 16px}
+.glos summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:14px}
+.glos dl{margin:0;padding:4px 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px 24px;font-size:13px}
+.glos dl div{display:flex;gap:8px;align-items:baseline}
+.glos dt{font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap;hyphens:manual;-webkit-hyphens:manual}
+.glos dd{margin:0;color:var(--muted)}
+.howto.dkey{padding-bottom:8px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+/* encabezado */
+header.top{padding:34px 0 16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:36px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;hyphens:manual}
+.tri{display:inline-flex;gap:3px}.tri i{display:block;width:18px;height:4px;border-radius:2px}
+.tri i:nth-child(1){background:var(--mat)}.tri i:nth-child(2){background:var(--plac)}.tri i:nth-child(3){background:var(--fet)}
+header.top h1{font-size:clamp(32px,5.2vw,54px);line-height:1.04;letter-spacing:-.015em;margin:0 0 16px;hyphens:manual}
+.w-m{color:var(--mat)}.w-p{color:var(--plac)}.w-f{color:var(--fet)}
+.lead{font-family:var(--display);font-size:clamp(17px,1.9vw,20px);line-height:1.45;color:var(--ink);margin:0;max-width:60ch;text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.hside{border-left:1px solid var(--line);padding-left:24px}
+.auth{margin-bottom:8px;line-height:1.3}.auth b{display:block;font-size:15px;font-weight:600}.auth span{font-size:13px;color:var(--muted)}
+.affil{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45;text-align:left;hyphens:manual}
+.hfacts{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hfacts li{font-size:11.5px;line-height:1.3;color:var(--muted);text-align:left;hyphens:manual}
+.hfacts b{display:block;font-family:var(--mono);font-size:15px;font-weight:500;color:var(--ink);margin-bottom:2px;white-space:nowrap}
+.howuse{margin:16px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--fet);color:var(--muted);font-size:14px}
+.howuse b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink);margin-bottom:2px}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:20px}.hside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+.gate.gf{stroke:var(--fet)}
+/* figura celular: accion de la T3 */
+.c2{fill:color-mix(in srgb,var(--fet) 8%,var(--surface));stroke:var(--fet);stroke-width:1.6}
+.nuc{fill:color-mix(in srgb,var(--fet) 17%,var(--surface));stroke:var(--fet);stroke-width:1.4}
+.dna{stroke:var(--muted);stroke-width:3;stroke-linecap:round;opacity:.5}
+.u{transition:opacity .5s}.u.pre{opacity:.4}.u.hid{opacity:0}
+.u .tr{fill:color-mix(in srgb,var(--fet) 35%,var(--surface));stroke:var(--fet);stroke-width:1.4;transition:fill .35s}
+.u .rxr{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
+.u .cor{fill:var(--muted);transition:opacity .35s}
+.u .coa{fill:var(--fet);opacity:0;transition:opacity .35s}
+.u .rna{fill:none;stroke:var(--fet);stroke-width:1.9;stroke-linecap:round;stroke-dasharray:5 4;opacity:0;transition:opacity .35s}
+.u .lig{opacity:0}
+.u.on .cor{opacity:0}.u.on .coa{opacity:1}.u.on .tr{fill:color-mix(in srgb,var(--fet) 65%,var(--surface))}
+.u.on .rna{opacity:1;animation:rna 1s linear infinite}
+.rm .u.on .lig{opacity:1}
+@keyframes rna{to{stroke-dashoffset:-18}}
+#stage2{margin-top:0}
+.legend i.sq{border-radius:2px}
+.legend i.br{width:20px;height:8px;border-radius:4px;vertical-align:0}
+.stage .legend svg{display:inline-block;width:26px;min-width:0;height:10px;vertical-align:-1px;margin-right:5px}
+.now2{margin-top:12px}
+.now2 h3{font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:10px}
+.ev{display:grid;grid-template-columns:3fr 2fr;gap:12px 24px}
+.ev>div{padding-left:12px;border-left:3px solid var(--fet)}
+.ev>div.evm{border-left:3px dashed var(--muted)}
+.ev b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;hyphens:manual;-webkit-hyphens:manual}
+.ev p{margin:2px 0 0;font-size:14px}
+.xn .card{border-style:dashed}
+.mini{display:block;width:172px;height:78px;margin:0 0 8px}
+.mini .mb{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.mini .st{fill:color-mix(in srgb,var(--fet) 30%,var(--surface));stroke:var(--fet);stroke-width:1.4}
+.mini .ln{fill:none;stroke:var(--fet);stroke-width:1.4;stroke-linecap:round}
+.mini text{font-family:var(--mono);font-size:9.5px;font-weight:600;fill:var(--muted)}
+.mini .ar{stroke:var(--muted);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes mIn{0%{transform:translate(var(--dx),var(--dy));opacity:0}15%{opacity:1}55%,82%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+.mini .mv{animation:mIn 3.2s ease-in-out infinite}
+@keyframes mPulse{0%,50%{opacity:.25}65%,85%{opacity:1}100%{opacity:.25}}
+.mini .pl{animation:mPulse 3.2s ease-in-out infinite}
+@keyframes mBead{0%,8%{opacity:.15}22%,85%{opacity:1}100%{opacity:.15}}
+.mini .bd{animation:mBead 4s ease-in-out infinite}
+@keyframes mHeat{0%{transform:translateY(4px);opacity:0}40%{opacity:.9}100%{transform:translateY(-5px);opacity:0}}
+.mini .ht{animation:mHeat 2.4s ease-out infinite}
+@media (max-width:820px){.ev{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#pt2{display:none}.mini *{animation:none!important}.u.on .rna{animation:none}}
+/* texto de las figuras en negrita */
+.stage svg text,.chart svg text{font-weight:600}
+section[id]{scroll-margin-top:104px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="hero">
+    <div class="hmain">
+      <p class="eyebrow"><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>Interactive teaching resource</p>
+      <h1>Thyroid physiology in pregnancy: <span class="w-m">mother</span>, <span class="w-p">placenta</span> and <span class="w-f">fetus</span></h1>
+      <p class="lead">A week-by-week walk through pregnancy, based on a review of the academic literature and on the 2026 American Thyroid Association guidelines for thyroid disease in preconception, pregnancy and postpartum.</p>
+    </div>
+    <aside class="hside">
+      <div class="auth"><b>Dr. Carola Goecke</b><span>Pediatric endocrinologist</span></div>
+      <div class="auth"><b>Dr. Pablo Moore</b><span>Obstetrician-gynecologist</span></div>
+      <p class="affil">Universidad San Sebastián, Patagonia Campus<br>Puerto Montt Hospital, Chile</p>
+      <ul class="hfacts"><li><b>4–40</b>weeks of gestation</li><li><b>ATA 2026</b>reference guideline</li><li><b>51</b>references cited</li></ul>
+    </aside>
+  </div>
+  <p class="howuse"><b>How to use it</b>Move through pregnancy with the week slider. At each point the scene shows who is making the hormone, what the placenta lets through, and where the fetal brain gets its T3.</p>
+  <details class="glos"><summary>Glossary of abbreviations</summary><dl><div><dt>T4</dt><dd>thyroxine</dd></div><div><dt>T3</dt><dd>triiodothyronine, the active form</dd></div><div><dt>rT3</dt><dd>reverse T3, inactive</dd></div><div><dt>T2</dt><dd>diiodothyronine</dd></div><div><dt>TSH</dt><dd>thyrotropin (thyroid-stimulating hormone)</dd></div><div><dt>TRH</dt><dd>thyrotropin-releasing hormone</dd></div><div><dt>TBG</dt><dd>thyroxine-binding globulin</dd></div><div><dt>hCG</dt><dd>human chorionic gonadotropin</dd></div><div><dt>D1, D2, D3</dt><dd>type 1, 2 and 3 deiodinases; D2 activates (T4 → T3), D3 inactivates (T4 → rT3)</dd></div><div><dt>TR</dt><dd>thyroid hormone receptor</dd></div><div><dt>RXR</dt><dd>retinoid X receptor, frequent partner of the TR on DNA</dd></div><div><dt>ERK1/2, PI3K</dt><dd>intracellular signaling kinases</dd></div><div><dt>ATP</dt><dd>adenosine triphosphate, the cell's energy currency</dd></div><div><dt>TRAb</dt><dd>TSH receptor antibodies</dd></div><div><dt>TSI</dt><dd>thyroid-stimulating immunoglobulins</dd></div><div><dt>TPO</dt><dd>thyroid peroxidase</dd></div><div><dt>IgG</dt><dd>immunoglobulin G</dd></div><div><dt>FcRn</dt><dd>neonatal Fc receptor</dd></div><div><dt>NIS</dt><dd>sodium-iodide symporter</dd></div><div><dt>MCT8, MCT10</dt><dd>monocarboxylate transporters 8 and 10</dd></div><div><dt>OATP1A2, OATP4A1</dt><dd>organic anion-transporting polypeptides</dd></div><div><dt>LAT1, LAT2</dt><dd>L-type amino acid transporters 1 and 2</dd></div><div><dt>SERCA2a</dt><dd>sarcoplasmic reticulum calcium ATPase</dd></div><div><dt>UCP1</dt><dd>uncoupling protein 1</dd></div><div><dt>ENaC</dt><dd>epithelial sodium channel</dd></div><div><dt>IGF</dt><dd>insulin-like growth factors</dd></div><div><dt>mRNA</dt><dd>messenger RNA</dd></div><div><dt>PTU</dt><dd>propylthiouracil</dd></div><div><dt>I-131</dt><dd>radioactive iodine</dd></div><div><dt>LMP</dt><dd>last menstrual period</dd></div><div><dt>ATA</dt><dd>American Thyroid Association</dd></div></dl></details>
+</header>
+</div>
+
+<div class="ctrl"><div class="wrap">
+  <button id="play" type="button">Pause</button>
+  <div class="wk"><b id="wkN">Week 4</b><span id="wkT">1st trimester</span></div>
+  <div class="slide">
+    <input id="rng" type="range" min="4" max="40" step="0.1" value="4" aria-label="Gestational age in weeks">
+    <div class="ticks"><span>4</span><span>10</span><span>16</span><span>22</span><span>28</span><span>34</span><span>40</span></div>
+  </div>
+  <label>Speed <select id="spd"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+  <div class="chips" aria-label="Jump to a key week">
+    <button type="button" data-w="6">6</button><button type="button" data-w="10">10</button><button type="button" data-w="12">12</button><button type="button" data-w="20">20</button><button type="button" data-w="30">30</button><button type="button" data-w="40">40</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+<div class="stage">
+<svg viewBox="0 0 960 500" role="img" aria-label="Animated diagram of the maternal, placental and fetal compartments">
+  <rect class="zone-m" x="8" y="8" width="332" height="484" rx="8"/>
+  <rect class="zone-p" x="350" y="8" width="260" height="484" rx="8"/>
+  <rect class="zone-f" x="620" y="8" width="332" height="484" rx="8"/>
+  <text class="zt" x="24" y="36" fill="var(--mat)">Mother</text>
+  <text class="zt mid" x="480" y="36" fill="var(--plac)">Placenta</text>
+  <text class="zt" x="636" y="36" fill="var(--fet)">Fetus</text>
+
+  <!-- madre -->
+  <circle class="org-m" cx="90" cy="76" r="9"/><text class="lbs" x="104" y="80">maternal pituitary</text>
+  <text class="lbs" id="mtshL" x="142" y="110">TSH</text>
+  <g transform="translate(168,172)"><g id="mthy">
+    <ellipse class="org-m" cx="-17" cy="0" rx="15" ry="26"/><ellipse class="org-m" cx="17" cy="0" rx="15" ry="26"/><rect class="org-m" x="-8" y="4" width="16" height="9" rx="3"/>
+  </g></g>
+  <text class="lb" text-anchor="end" x="122" y="172">maternal</text><text class="lb" text-anchor="end" x="122" y="186">thyroid</text>
+  <text class="lbs" x="30" y="452">dietary iodine</text>
+
+  <!-- placenta: una célula del sincitiotrofoblasto -->
+  <circle id="hcgS" class="org-p" cx="452" cy="70" r="10"/><text class="lb" x="472" y="74">hCG</text>
+  <rect class="cell" x="378" y="112" width="204" height="320" rx="26"/>
+  <text class="lb mid" x="480" y="136" font-weight="600">villous trophoblast</text><text class="lbs mid" x="480" y="152">syncytio- and cytotrophoblast</text>
+  <rect class="gate" x="370" y="188" width="16" height="26" rx="5"/>
+  <rect class="gate" x="574" y="188" width="16" height="26" rx="5"/>
+  <text class="lbs" x="392" y="178">enters</text><text class="lbs" text-anchor="end" x="568" y="178">a fraction exits</text>
+  <circle id="d3c" class="org-p" cx="480" cy="282" r="30"/><text class="lb mid" x="480" y="287" font-weight="600">D3</text>
+  <text class="lbs mid" x="480" y="326">deiodinase 3</text>
+  <text class="lbs mid" x="480" y="342">T4 → inactive rT3</text>
+  <rect class="gate" x="370" y="368" width="16" height="22" rx="5"/>
+  <rect class="gate" x="574" y="368" width="16" height="22" rx="5"/>
+  <text class="lbs" x="392" y="406">NIS</text>
+
+  <!-- feto: cerebro -->
+  <text class="lb mid" x="800" y="68">fetal brain</text><text class="lbs mid" x="800" y="84" font-style="italic">the red tint shows local T3</text>
+  <ellipse class="org-f" cx="792" cy="186" rx="112" ry="76"/><ellipse id="t_ctx" class="glow" cx="792" cy="186" rx="111" ry="75"/>
+  <text class="lb mid" x="792" y="140">cortex</text><text class="lbs mid" id="n_ctx" x="792" y="156"></text>
+  <line class="cx3" x1="756" y1="208" x2="828" y2="208"/>
+  <path class="cp" d="M737.7,205.0 Q731.3,200.1 723.2,198.3"/><path class="cp" d="M723.2,198.3 Q718.2,200.1 713.1,205.3"/><path class="cp" d="M723.2,198.3 Q721.4,193.3 722.1,186.1"/><path class="cp" d="M742.8,201.1 Q743.2,193.0 740.0,185.3"/><path class="cp" d="M740.0,185.3 Q735.7,182.3 728.5,181.2"/><path class="cp" d="M740.0,185.3 Q743.1,181.0 749.4,177.5"/><path class="cp" d="M748.9,203.1 Q755.8,198.8 760.3,191.7"/><path class="cp" d="M760.3,191.7 Q760.2,186.4 757.1,179.9"/><path class="cp" d="M760.3,191.7 Q765.6,191.8 772.1,194.9"/><path class="cp" d="M750.6,210.4 Q757.4,214.8 765.6,215.9"/><path class="cp" d="M765.6,215.9 Q770.4,213.6 775.0,208.0"/><path class="cp" d="M765.6,215.9 Q767.8,220.7 767.7,227.9"/><path class="cp" d="M743.4,215.0 Q740.9,222.7 742.0,230.9"/><path class="cp" d="M742.0,230.9 Q745.4,235.0 752.0,237.9"/><path class="cp" d="M742.0,230.9 Q737.9,234.3 730.9,236.1"/><path class="cp" d="M737.9,211.5 Q730.2,213.9 724.1,219.5"/><path class="cp" d="M724.1,219.5 Q722.7,224.6 724.1,231.7"/><path class="cp" d="M724.1,219.5 Q719.0,218.1 713.5,213.4"/><circle class="soma" cx="744" cy="208" r="7.5"/>
+  <path class="cp" d="M840,194 L840,170"/><path class="cp" d="M840,170 q-2,-9 -9,-14"/><path class="cp" d="M840,170 q2,-9 9,-14"/><path class="cp" d="M832,212 q-7,7 -11,14"/><path class="cp" d="M848,212 q7,6 12,12"/><path class="cp" d="M840,214 L840,232 q0,9 10,12"/><path class="soma" d="M840,192 L850,214 L830,214 Z"/>
+  <text class="lb mid" x="744" y="292" style="font-size:11.5px">glia · D2</text><text class="lb mid" x="840" y="292" style="font-size:11.5px">neuron · TR</text>
+  <g id="fpit"><circle class="org-f" cx="652" cy="306" r="8"/><text class="lbs mid" x="652" y="292">pituitary</text></g>
+  <text class="lbs" id="ftshL" x="724" y="334">TSH</text>
+  <g id="fthyG" transform="translate(700,380)"><g id="fthy">
+    <ellipse class="org-f" cx="-12" cy="0" rx="11" ry="19"/><ellipse class="org-f" cx="12" cy="0" rx="11" ry="19"/><rect class="org-f" x="-6" y="3" width="12" height="7" rx="2"/>
+  </g></g>
+  <g id="fnis" opacity="0"><rect class="gate gf" x="-3.5" y="-6.5" width="7" height="13" rx="2.5"/><text class="lbs" text-anchor="end" x="-6" y="22">NIS</text></g>
+  <text class="lb mid" x="700" y="424">fetal thyroid</text>
+  <text class="lbs mid" id="fthyT" x="700" y="440">primordium migrating</text>
+
+  <g id="pt"></g>
+</svg>
+<div class="legend">
+  <span><i style="background:var(--t4)"></i>maternal T4</span>
+  <span><i style="background:var(--t4);box-shadow:0 0 0 2px var(--fet)"></i>fetal T4</span>
+  <span><i style="background:var(--t3)"></i>T3</span>
+  <span><i style="background:var(--muted)"></i>inactive rT3</span>
+  <span><i style="background:var(--iod)"></i>iodide</span>
+  <span><i style="background:var(--tsh)"></i>maternal TSH</span>
+  <span><i style="background:var(--tsh);box-shadow:0 0 0 2px var(--fet)"></i>fetal TSH</span>
+  <span><i style="background:var(--hcg)"></i>hCG</span>
+</div>
+<p class="howto dkey"><b>D2</b> (deiodinase 2): local activation of the hormone, converting T4 to T3 within the tissue. <b>D3</b> (deiodinase 3): tissue inactivation, converting T4 to rT3 and T3 to T2.</p>
+<p class="howto">Two filters in series. In the placenta, maternal T4 enters the villous trophoblast and the D3 in those same cells degrades most of it: only a fraction reaches the fetus, and that fraction is larger the more T4 the mother has. In the fetal cortex, glia take up T4, convert it to T3 with their D2 and hand it to the neighboring neuron, which carries the thyroid hormone receptors (TR). The red tint shows local T3, as measured in human fetal brains; the weeks are approximate. Other regions follow a different timetable: the cerebellum, brainstem and hippocampus have high D3, and their T3 rises only after mid-gestation.</p>
+</div>
+
+<div class="reads">
+  <div class="read m"><h3>Mother, relative to prepregnancy</h3><dl>
+    <dt>TBG</dt><dd id="rTBG"></dd><dt>Total T4</dt><dd id="rTT4"></dd><dt>Free T4</dt><dd id="rFT4"></dd><dt>TSH</dt><dd id="rTSH"></dd></dl></div>
+  <div class="read p"><h3>Placenta</h3><dl>
+    <dt>hCG, % of peak</dt><dd id="rHCG"></dd><dt>Transplacental IgG transfer (includes TRAb), fetal/maternal</dt><dd id="rIGG"></dd><dt>Maternal T4 reaching the fetus</dt><dd>minor fraction</dd></dl>
+    <div class="origin">IgG by cordocentesis: 5–10% of the maternal level at 17–22 weeks, about 50% at 28–32 weeks and 120–130% at term (Malek 1996, summarized in Palmeira 2012).</div></div>
+  <div class="read f"><h3>Fetus, % of term value</h3><dl>
+    <dt>Total T4</dt><dd id="rfT4"></dd><dt>T3</dt><dd id="rfT3"></dd><dt>TSH</dt><dd id="rfTSH"></dd></dl>
+    <div class="origin">Source of fetal T4: <span id="oTxt"></span><div class="bar"><i id="oBar"></i></div></div></div>
+</div>
+
+<section class="two">
+  <div class="card" id="now" aria-live="polite">
+    <h3 id="nT"></h3>
+    <ul><li class="m"><b>Mother</b><span id="nM"></span></li><li class="p"><b>Placenta</b><span id="nP"></span></li><li class="f"><b>Fetus</b><span id="nF"></span></li></ul>
+  </div>
+  <div class="charts">
+    <div class="card chart"><h3>Maternal serum</h3><svg id="cM" viewBox="0 0 420 190"></svg>
+      <div class="key"><span><i style="border-color:var(--muted)"></i>TBG</span><span><i style="border-color:var(--t4)"></i>Total T4</span><span><i class="d" style="border-color:var(--t4)"></i>Free T4</span><span><i style="border-color:var(--tsh)"></i>TSH</span><span><i class="a" style="background:var(--hcg)"></i>hCG (own scale)</span></div>
+      <p class="axnote">Each curve is relative to its own prepregnancy value. Horizontal axis: weeks of gestation.</p></div>
+    <div class="card chart"><h3>Fetal serum</h3><svg id="cF" viewBox="0 0 420 190"></svg>
+      <div class="key"><span><i style="border-color:var(--t4)"></i>Total T4</span><span><i class="d" style="border-color:var(--t4)"></i>Free T4</span><span><i style="border-color:var(--t3)"></i>T3</span><span><i style="border-color:var(--muted)"></i>rT3</span><span><i style="border-color:var(--tsh)"></i>TSH</span></div>
+      <p class="axnote">Each curve is normalized to its own term value, so 100% is what that hormone reaches at 40 weeks: the curves can be compared in shape and timing, not in magnitude against each other. Only rT3 exceeds 100%, peaking near 150% around weeks 20–26. Horizontal axis: weeks of gestation.</p></div>
+  </div>
+</section>
+
+<section id="brain">
+  <h2>What needs thyroid hormone in the brain, and when</h2>
+  <p class="sub">The fetal brain takes up T4, not T3: each region decides how much T3 it makes. Two layers regulate this. The first is the developmental program: in the human fetal cortex, D2 mRNA and activity are present from 7–8 weeks, and with almost no D3 its T3 rises between weeks 13 and 20 until it exceeds adult levels; the cerebellum, brainstem and hippocampus have high D3, and their T3 rises only when D3 falls, after mid-gestation. The second is an automatic brake: T4 itself speeds up the destruction of D2, whose half-life is about 50 minutes, so that with abundant T4 conversion does not run away, and with scarce T4 the cell makes better use of what arrives. That brake cannot make T3 out of nothing, which is why maternal free T4 is what matters. Conversion does not happen in the neuron but in the neighboring glia: glia hold the D2 and deliver T3 to the neuron, which has the TR and the D3 that degrades it. In the human fetal brain from 14 to 38 weeks, transporters and deiodinases are distributed along the radial glia, the same cells that guide neuronal migration. The ATA 2026 guidelines reflect the same idea from the clinical side: maternal T3 does not reflect the T3 status of the fetal brain, so aiming for a normal maternal T3 on antithyroid drugs can leave the fetus hypothyroid.</p>
+  <div class="gantt" id="gantt">
+    <div class="grow"><div class="nm">Source of T4<small>exclusively maternal until weeks 10–12</small></div><div class="trk src"><div class="b" style="left:0;width:100%"></div></div></div>
+    <div class="grow"><div class="nm">TR and deiodinases in the cortex<small>mRNA detectable from 7–8 weeks</small></div><div class="trk"><div class="b open" data-a="7" data-b="40"></div></div></div>
+    <div class="grow"><div class="nm">Neuronal proliferation</div><div class="trk"><div class="b" data-a="5" data-b="20"></div></div></div>
+    <div class="grow"><div class="nm">Radial migration<small>cortex, hippocampus</small></div><div class="trk"><div class="b" data-a="8" data-b="24"></div></div></div>
+    <div class="grow"><div class="nm">Cochlea and auditory pathway</div><div class="trk"><div class="b" data-a="12" data-b="28"></div></div></div>
+    <div class="grow"><div class="nm">Synaptogenesis, arborization</div><div class="trk"><div class="b open" data-a="18" data-b="40"></div></div></div>
+    <div class="grow"><div class="nm">Myelination, gliogenesis<small>continues for years after birth; critical window up to age 2</small></div><div class="trk"><div class="b open" data-a="24" data-b="40"></div></div></div>
+    <div class="grow"><div class="nm">Cerebellum<small>high D3 protects it; its T3 rises after mid-gestation</small></div><div class="trk"><div class="b open" data-a="20" data-b="40"></div></div></div>
+    <div class="gax"><div></div><div><span>4</span><span>10</span><span>16</span><span>22</span><span>28</span><span>34</span><span>40</span></div></div>
+  </div>
+</section>
+
+<section id="cel">
+  <h2>What T3 does inside the cell</h2>
+  <p class="sub">A close-up of the glia and the neuron from the main scene, driven by the same week slider. T3 acts mainly in the nucleus: it binds the thyroid hormone receptor (TR), which sits on DNA, often paired with the retinoid X receptor (RXR). Without T3, the receptor holds corepressors and keeps its genes switched off; with T3 it releases them, recruits coactivators and switches the genes on. The figure's timetable comes from measurements in the human fetal brain: receptors, occupancy, deiodinases, transporters and T3. The molecular mechanism and its consequences are known from cell and animal models.</p>
+  <div class="stage" id="stage2">
+  <svg viewBox="0 0 960 384" role="img" aria-label="Animated diagram of thyroid hormone action in the glia and the neuron of the fetal cortex">
+    <text class="zt" x="16" y="34" fill="var(--muted)">Fetal blood</text>
+    <text class="zt mid" x="268" y="34" fill="var(--fet)">Glia</text>
+    <text class="zt mid" x="688" y="34" fill="var(--fet)">Neuron</text>
+    <text class="lbs" x="16" y="250">maternal T4</text><text class="lbs" id="s2src" x="16" y="264"></text>
+    <rect class="c2" x="150" y="52" width="236" height="316" rx="30"/>
+    <rect class="c2" x="424" y="52" width="528" height="316" rx="30"/>
+    <text class="lbs mid" x="268" y="80">radial glia and astrocyte</text>
+    <g id="s2g1">
+      <rect class="gate gf" x="142" y="188" width="16" height="26" rx="5"/>
+      <text class="lbs" x="164" y="156">MCT8 · MCT10</text><text class="lbs" x="164" y="170">OATP1C1</text>
+      <rect class="gate gf" x="416" y="188" width="16" height="26" rx="5"/>
+      <text class="lbs" x="438" y="170">MCT8</text>
+    </g>
+    <circle id="s2d2" class="org-f" cx="286" cy="222" r="20"/>
+    <text class="lbs mid" id="s2d2n" x="286" y="274"></text>
+    <line class="cx3" x1="390" y1="201" x2="412" y2="201"/>
+    <circle id="s2d3" class="org-f" cx="474" cy="298" r="14"/>
+    <g id="s2d3l"><text class="lbs" x="440" y="332">T3 → T2</text><text class="lbs" x="440" y="346">low in the cortex</text></g>
+    <ellipse class="nuc" cx="722" cy="212" rx="196" ry="124"/>
+    <text class="lbs mid" x="722" y="110">nucleus</text>
+    <line class="dna" x1="572" y1="186" x2="872" y2="186"/><line class="dna" x1="572" y1="276" x2="872" y2="276"/>
+    <text class="lb" x="877" y="190">DNA</text>
+    <g id="slots"></g>
+    <text class="lbs mid" id="s2nn" x="722" y="357"></text>
+    <g id="pt2"></g>
+    <text class="lb mid" id="s2d2t" x="286" y="227">D2</text><text class="lb mid" id="s2d3t" x="474" y="302" style="font-size:11px">D3</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--t4)"></i>maternal T4</span>
+    <span><i style="background:var(--t4);box-shadow:0 0 0 2px var(--fet)"></i>fetal T4</span>
+    <span><i style="background:var(--t3)"></i>T3</span>
+    <span><i style="background:var(--muted)"></i>inactive T2</span>
+    <span><i class="br" style="background:var(--muted);opacity:.5;height:3px;vertical-align:3px"></i>DNA</span>
+    <span><i class="sq" style="background:color-mix(in srgb,var(--fet) 35%,var(--surface));box-shadow:0 0 0 1.5px var(--fet)"></i>TR</span>
+    <span><i class="sq" style="background:var(--surface);box-shadow:0 0 0 1.5px var(--muted)"></i>RXR</span>
+    <span><i class="br" style="background:var(--muted)"></i>corepressor: gene off</span>
+    <span><i class="br" style="background:var(--fet)"></i>coactivator: gene on</span>
+    <span><svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1,6 q3,-6 6,0 t6,0 t6,0 t6,0" fill="none" stroke="var(--fet)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 3"/></svg>mRNA</span>
+  </div>
+  <p class="howto">Each piece on the DNA is a receptor (TR) with its partner (RXR). Empty, it carries a corepressor and its gene stays off; with T3 bound, it switches to a coactivator and the gene is transcribed. The number of receptors follows the human measurements: very scarce at 10 weeks and ten times higher at 16. Before week 9 only its mRNA has been detected, which is why the first one appears faded. Between weeks 9 and 13 only 12–27% have T3 bound. After that there are no occupancy measurements: the figure raises occupancy together with cortical T3, which was measured and rises between weeks 13 and 20. The handover of T3 from glia to neuron and the exchange of corepressors for coactivators were shown in cultured cells and in rodents. The weeks are those reported by each study and should be read as approximate.</p>
+  </div>
+
+  <div class="card now2" id="now2">
+    <h3 id="n2T"></h3>
+    <div class="ev">
+      <div><b>Measured in the human fetus</b><p id="n2H"></p></div>
+      <div class="evm"><b>Described in animal or cell models</b><p id="n2M"></p></div>
+    </div>
+  </div>
+
+  <h3 class="sh">Outside the nucleus</h3>
+  <p class="sub">Faster actions that do not go through transcription. They were described in cell lines and in animals, have no gestational timetable in the human fetus, and their weight in development is uncertain. The mitochondrion is a mixed case: it also receives the nuclear route.</p>
+  <div class="grid3 xn">
+    <div class="card">
+      <svg class="mini" viewBox="0 0 150 68" aria-hidden="true">
+        <line class="mb" x1="6" y1="29" x2="144" y2="29"/>
+        <rect class="st" x="62" y="13" width="9" height="31" rx="4"/><rect class="st" x="79" y="13" width="9" height="31" rx="4"/>
+        <ellipse class="st" cx="66.5" cy="11" rx="8.5" ry="6"/><ellipse class="st" cx="83.5" cy="11" rx="8.5" ry="6"/>
+        <circle class="p-t4 mv" style="--dx:-26px;--dy:-2px" cx="52" cy="9" r="3.6"/>
+        <circle class="p-t3 mv" style="--dx:-26px;--dy:6px;animation-delay:-1.6s" cx="53" cy="17" r="3.6"/>
+        <circle class="p-t3 mv" style="--dx:26px;--dy:-2px;animation-delay:-.8s" cx="98" cy="10" r="3.6"/>
+        <path class="ar pl" d="M66.5,47 v8 m-3.5,-3.5 l3.5,3.5 l3.5,-3.5"/>
+        <path class="ar pl" style="animation-delay:-.8s" d="M83.5,47 v8 m-3.5,-3.5 l3.5,3.5 l3.5,-3.5"/>
+        <text text-anchor="end" x="59" y="64">ERK1/2</text><text x="91" y="64">PI3K</text>
+      </svg>
+      <h3>Membrane: integrin αvβ3</h3>
+      <p>Two hormone sites have been proposed. One binds T4 and T3 and activates ERK1/2, the MAPK pathway. The other binds only T3 and activates PI3K (phosphatidylinositol 3-kinase).</p>
+      <p>Here T4 acts without being converted to T3 (Cheng 2010). Data from cell lines (Bergh 2005; Lin 2009).</p>
+    </div>
+    <div class="card">
+      <svg class="mini" viewBox="0 0 150 68" aria-hidden="true">
+        <circle class="p-t4 pl" cx="20" cy="14" r="3.6"/><circle class="p-rt3 pl" style="animation-delay:-1.2s" cx="34" cy="12" r="3.6"/>
+        <path class="ar" d="M27,21 v8 m-3.5,-3.5 l3.5,3.5 l3.5,-3.5"/>
+        <circle class="st bd" style="animation-delay:-4.00s" cx="34" cy="37" r="5.6"/><circle class="st bd" style="animation-delay:-3.72s" cx="44" cy="43" r="5.6"/><circle class="st bd" style="animation-delay:-3.44s" cx="54" cy="37" r="5.6"/><circle class="st bd" style="animation-delay:-3.16s" cx="64" cy="43" r="5.6"/><circle class="st bd" style="animation-delay:-2.88s" cx="74" cy="37" r="5.6"/><circle class="st bd" style="animation-delay:-2.60s" cx="84" cy="43" r="5.6"/><circle class="st bd" style="animation-delay:-2.32s" cx="94" cy="37" r="5.6"/><circle class="st bd" style="animation-delay:-2.04s" cx="104" cy="43" r="5.6"/><circle class="st bd" style="animation-delay:-1.76s" cx="114" cy="37" r="5.6"/><circle class="st bd" style="animation-delay:-1.48s" cx="124" cy="43" r="5.6"/>
+      </svg>
+      <h3>Cytoskeleton: actin</h3>
+      <p>T4 and rT3, but not T3, regulate actin polymerization. In the hypothyroid newborn rat, both rapidly bring polymerized actin in the cerebellum back to normal (Farwell 2006).</p>
+      <p>This offers a mechanism for influencing neuronal migration without going through transcription. Here rT3, inactive in the nucleus, does have an effect.</p>
+    </div>
+    <div class="card">
+      <svg class="mini" viewBox="0 0 150 68" aria-hidden="true">
+        <path class="ar ht" d="M52,18 q3,-3 0,-6 q-3,-3 0,-6"/><path class="ar ht" style="animation-delay:-.8s" d="M75,18 q3,-3 0,-6 q-3,-3 0,-6"/><path class="ar ht" style="animation-delay:-1.6s" d="M98,18 q3,-3 0,-6 q-3,-3 0,-6"/>
+        <rect class="st" x="30" y="26" width="90" height="34" rx="17"/>
+        <path class="ln" d="M46,43 q6,-13 12,0 t12,0 t12,0 t12,0 t12,0"/>
+        <circle class="p-t3 mv" style="--dx:-24px;--dy:0px" cx="38" cy="43" r="3.6"/>
+      </svg>
+      <h3>Mitochondria</h3>
+      <p>T3 reaches the mitochondrion by two routes. From the nucleus it induces the formation of more mitochondria and more respiratory chain complexes, the proteins that use oxygen to make ATP, with a delay of about two days. Inside the mitochondrion, a short form of TRα (p43) activates transcription of the mitochondrial genome (Wrutniak-Cabello 2001; Weitzel 2011).</p>
+      <p>It also increases the proton leak across the inner membrane, which uses oxygen and releases heat without making ATP: in the rat hepatocyte it accounts for about half of the higher oxygen consumption of hyperthyroidism (Harper 1993). In the hypothyroid newborn rat, oxidative phosphorylation in the cortex falls, and T3 corrects it (Martinez 2001).</p>
+    </div>
+  </div>
+</section>
+
+<section id="tissues">
+  <h2>Other fetal tissues</h2>
+  <p class="sub">Outside the brain the hormone acts mainly as a prepartum maturation signal, potentiated by fetal cortisol. Much of this evidence comes from animal models, especially sheep.</p>
+  <div class="grid3">
+    <div class="card"><h3>Bone</h3><p>Endochondral ossification and appearance of the epiphyseal ossification centers.</p><p>Deficiency: delayed bone maturation. Excess: advanced bone age, craniosynostosis.</p></div>
+    <div class="card"><h3>Heart</h3><p>In the fetal sheep, T3 matures the cardiomyocyte: it slows proliferation and increases binucleation and SERCA2a (sarcoplasmic reticulum calcium ATPase), and without it the heart does not adapt to a pressure load.</p><p>Excess: metabolic demand and heart rate rise. The heart failure, cardiomegaly and hydrops listed by ATA 2026 probably combine high output and tachycardia (sustained above 160–180 bpm, a late sign), but the mechanism has not been measured in the human fetus.</p></div>
+    <div class="card"><h3>Lung</h3><p>Synergy with glucocorticoids in surfactant synthesis; reabsorption of lung fluid at birth (ENaC, Na⁺/K⁺-ATPase).</p></div>
+    <div class="card"><h3>Liver and metabolism</h3><p>In human fetal liver, D3 is high and falls with age: it is no longer detectable in the term newborn. D1 is present from mid-gestation, far below adult levels.</p><p>That fall in D3, rather than a rise in D1, explains the increase in circulating T3 at the end of pregnancy: in human livers D1 does not correlate with age.</p></div>
+    <div class="card"><h3>Brown fat</h3><p>UCP1 (uncoupling protein 1) and local D2: non-shivering thermogenesis in the first hours of life, coinciding with the neonatal surge of TSH and T3.</p></div>
+    <div class="card"><h3>Growth</h3><p>Modulates the IGF axis and lean mass accretion.</p><p>Fetal hyperthyroidism is associated with growth restriction. In fetal hypothyroidism birth weight is usually normal or slightly increased; it is untreated maternal hypothyroidism that is associated with small-for-gestational-age newborns.</p></div>
+  </div>
+</section>
+
+<section id="maternal">
+  <h2>Maternal thyroid adaptation during pregnancy</h2>
+  <p class="sub">The maternal thyroid must adapt to the increased hormone requirements of pregnancy and maintain an adequate supply of thyroid hormones for mother and fetus. A gland with limited functional reserve — from iodine deficiency, autoimmunity or thyroidectomy — may not achieve this adaptation.</p>
+  <ul class="facts">
+    <li><b>TBG ×2–2.5</b>: estrogens increase its hepatic synthesis and its sialylation, which prolongs its half-life. It starts to rise from week 7 and plateaus around week 16.</li>
+    <li><b>Total T4 and T3 ×1.5</b>: they rise progressively from week 7 and plateau around week 16. Reference ranges for nonpregnant women no longer apply.</li>
+    <li><b>T4 production +50%</b>: it increases to compensate for the larger pool of TBG-bound hormone, placental degradation by D3 and the increased maternal and fetal requirements.</li>
+    <li><b>TSH</b>: reaches its nadir between weeks 10 and 12 because of the thyrotropic effect of hCG on the TSH receptor. It may be transiently suppressed, especially when hCG concentrations are high.</li>
+    <li><b>Iodine 250 µg/day</b>: the requirement increases because of higher renal iodide clearance and iodine transfer to the fetus.</li>
+    <li><b>Immune tolerance</b>: modulation of the immune response during pregnancy can reduce the activity of autoimmune diseases. In Graves' disease this can mean improvement during pregnancy and relapse postpartum. Thyroid antibodies may fall, although they do not necessarily become negative.</li>
+    <li><b>Thyroid volume +10–15%</b> in iodine-sufficient areas. The increase may be greater in the presence of iodine deficiency.</li>
+    <li><b>Levothyroxine</b>: in preexisting hypothyroidism the dose usually increases by about 25% by week 12 and about 50% by week 20. For that reason ATA 2026 advises increasing it by about 25% once pregnancy is confirmed, with later adjustments based on TSH, and warns that overtreatment is possible with this approach.</li>
+    <li><b>Free T4</b>: may rise transiently during the first trimester because of hCG and then tends to fall toward the second half of pregnancy. Changes in TBG, albumin and free fatty acids interfere with its measurement by immunoassay, which may underestimate it in late pregnancy.<br><br>TSH is the best marker of maternal thyroid function, except in situations such as central hypothyroidism. Isolated hypothyroxinemia — low free T4 with normal TSH — is not treated with levothyroxine, according to the ATA 2026 recommendations.</li>
+  </ul>
+</section>
+
+<section id="placenta">
+  <h2>What crosses the placenta</h2>
+  <p class="sub">The placenta is not a passive filter. It transports, metabolizes and produces, and it regulates both the amount and the chemical form of what reaches the fetus. Three systems determine the outcome.</p>
+  <div class="grid3">
+    <div class="card"><h3>Membrane transporters</h3><p>MCT8, MCT10, OATP1A2, OATP4A1, LAT1 and LAT2 are present in the placenta from 6 weeks. MCT10 and OATP1A2 are located in the villous cytotrophoblast, the syncytiotrophoblast and the extravillous trophoblast; OATP4A1 mainly in the syncytiotrophoblast.</p><p>The transthyretin secreted by the trophoblast itself binds T4 and is taken back up with it, adding another uptake route.</p></div>
+    <div class="card"><h3>Deiodinase 3</h3><p>It sits in the same cells as the transporters, syncytiotrophoblast and cytotrophoblast, and also in the endothelium of fetal vessels and the maternal decidua. Its activity is about 200 times that of placental D2 throughout pregnancy, and total activity rises as the placenta grows.</p><p>It is the step that limits transfer: in perfused human placental lobule, blocking deiodination increased the T4 reaching the fetal side about 2700-fold.</p></div>
+    <div class="card"><h3>FcRn</h3><p>Neonatal Fc receptor of the syncytiotrophoblast. It binds IgG at the acidic pH of the endosome and releases it on the fetal side, transporting it against a gradient.</p><p>It is the route by which TRAb arrive, and the only one by which an antibody reaches the fetus.</p></div>
+  </div>
+  <p class="sub" style="margin-top:16px">Transfer begins before the placental circulation is established: between 6 and 11 weeks maternal T4 is already present in coelomic fluid, at about 960 pmol/L, with T3 at least 30 times lower and rT3 four times higher, and the yolk sac would be the route to the embryo.</p>
+  <p class="sub">Both deiodinases are regulated by thyroid status, but not with equal weight. D3 rises in the face of excess thyroid hormone, which strengthens the barrier when the mother is hyperthyroid. D2 rises in the face of deficiency, and its local activation would tend to increase T3 availability; its placental expression, however, is very low compared with that of D3, so this response is not enough to compensate for a maternal deficit.</p>
+  <p class="sub">The asymmetry is what matters most in practice: the placenta buffers maternal excess, but it has no complete compensatory mechanisms for maternal or fetal deficiency. This is why the thyroid status of the pregnant woman is the main determinant of what the fetus receives.</p>
+  <div class="tw"><table class="tpl">
+    <tr><th>Substance</th><th>Transfer</th><th>Mechanism</th><th>What it means</th></tr>
+
+    <tr class="grp"><th colspan="4">Hormones and substrate</th></tr>
+    <tr><td>Iodide (I⁻)</td><td><span class="pill yes">Yes, active</span></td><td>Enters the trophoblast through NIS on the maternal side. Exit toward the fetus is attributed to pendrin, whose localization is still debated.</td><td>It is the only substrate for fetal synthesis from weeks 10–12, and the fetus depends entirely on maternal supply. Requirement of 250 µg/day. An acute overload can block the fetal thyroid, which escapes poorly from the Wolff-Chaikoff effect before term.</td></tr>
+    <tr><td>T4</td><td><span class="pill lim">Limited, but decisive</span></td><td>Transporters and transthyretin; most is deiodinated by D3 before it arrives.</td><td>In newborns unable to synthesize T4 (total organification defect or thyroid agenesis), cord T4 was 35–70 nmol/L, necessarily of maternal origin, with a half-life of 3.6 days. That supply is what protects the brain until delivery and what runs out in the first days of life.</td></tr>
+    <tr><td>T3</td><td><span class="pill no">Minimal</span></td><td>Preferred substrate of D3.</td><td>Maternal T3 does not rescue the fetal brain, which makes its own from T4 with D2. That is why hypothyroidism in pregnancy is treated with levothyroxine alone, never with T3 combinations.</td></tr>
+    <tr><td>rT3 and T2</td><td><span class="pill no">Generated here</span></td><td>Products of placental and fetal D3.</td><td>They explain the high rT3 in fetal serum, which falls at the end of pregnancy together with hepatic and placental D3.</td></tr>
+    <tr><td>TSH</td><td><span class="pill no">No</span></td><td>A 28 kDa glycoprotein with no transporter.</td><td>The maternal and fetal axes are regulated separately. Cord TSH reports on the fetus, not the mother.</td></tr>
+    <tr><td>TRH</td><td><span class="pill yes">Yes</span></td><td>Small tripeptide, free diffusion.</td><td>Its physiological role in the fetus is not established.</td></tr>
+    <tr><td>TBG and other binding proteins</td><td><span class="pill no">No</span></td><td>Molecular size.</td><td>The fetus synthesizes its own TBG, which rises through pregnancy. The increase in maternal TBG does not carry over to the fetal compartment.</td></tr>
+
+    <tr class="grp"><th colspan="4">Antibodies</th></tr>
+    <tr><td>Stimulating TRAb</td><td><span class="pill yes">Yes, increasing</span></td><td>FcRn. Stimulating activity resides in IgG1, the subclass with the best transfer (IgG1 &gt; IgG4 &gt; IgG3 &gt; IgG2).</td><td>5–10% of the maternal level at 17–22 weeks, about 50% at 28–32 weeks and 120–130% at term. The risk of fetal hyperthyroidism is concentrated from week 20, when the fetal TSH receptor already responds; the newborn inherits the full load, and the antibodies persist for weeks.</td></tr>
+    <tr><td>Blocking TRAb</td><td><span class="pill yes">Yes, same route</span></td><td>FcRn, with the same kinetics.</td><td>They can cause transient congenital hypothyroidism. The same serum can contain both types, and the fetal phenotype depends on the balance between them, not on the total titer.</td></tr>
+    <tr><td>Anti-TPO and anti-thyroglobulin</td><td><span class="pill yes">Yes</span></td><td>FcRn.</td><td>They cross, but are not considered a direct cause of fetal thyroid dysfunction. Their value in the mother is prognostic, not fetal.</td></tr>
+
+    <tr class="grp"><th colspan="4">Drugs and exposures</th></tr>
+    <tr><td>Methimazole and propylthiouracil</td><td><span class="pill yes">Yes, both equally</span></td><td>In perfused human placental lobule, similar transfer kinetics, non-saturable and unaffected by albumin; equilibrium in about 2 hours.</td><td>This contradicts the idea that PTU crosses less: the choice between them rests not on placental transfer but on the spectrum of birth defects. Both treat the fetus along with the mother, and an excessive maternal dose causes fetal goiter and hypothyroidism, the reason for the monthly fetal ultrasound that ATA 2026 calls for while they are in use.</td></tr>
+    <tr><td>Levothyroxine</td><td><span class="pill lim">As limited as endogenous T4</span></td><td>Same handling by D3 and transporters.</td><td>It crosses, but buffered by D3: raising the maternal dose does not correct fetal hypothyroidism. Fetal goiter caused by thionamides is managed by lowering the maternal dose.</td></tr>
+    <tr><td>Beta-blockers (propranolol)</td><td><span class="pill yes">Yes</span></td><td>Passive diffusion, small lipophilic molecules.</td><td>It is the beta-blocker of choice for maternal symptoms and for the palpitations of gestational transient thyrotoxicosis. ATA 2026 considers it safe, with the caveat of a slightly lower birth weight; bradycardia and hypoglycemia should be watched for in a newborn with prolonged exposure.</td></tr>
+    <tr><td>Iodine loads: amiodarone, iodinated contrast, antiseptics</td><td><span class="pill yes">Yes</span></td><td>As iodide via NIS, and amiodarone also as the drug itself.</td><td>Fetal goiter and hypothyroidism from sustained blockade of organification. Amiodarone adds the effect of its metabolite on deiodination.</td></tr>
+    <tr><td>Radioactive iodine (I-131)</td><td><span class="pill yes">Yes</span></td><td>As iodide, taken up by the NIS of the fetal thyroid once it concentrates iodine.</td><td>It destroys the fetal thyroid: it is contraindicated in pregnancy and during breastfeeding. After I-131 treatment, pregnancy should be deferred for at least 6 months, and TRAb may rise for 1 to 3 years afterwards, which increases the risk of fetal and neonatal hyperthyroidism in a later pregnancy.</td></tr>
+    <tr><td>Perchlorate and thiocyanate</td><td><span class="pill yes">Yes</span></td><td>They compete with iodide for NIS, in the thyroid and in the placenta.</td><td>Of local interest: in a cohort from northern Chile with perchlorate in drinking water (Taltal 114 µg/L, Chañaral 6, Antofagasta 0.5), no differences were found in TSH, thyroglobulin or free T4 in pregnant women or newborns, with a median urinary iodine of 269 µg/L. Thiocyanate from tobacco acts by the same route.</td></tr>
+  </table></div>
+</section>
+
+<section id="ata">
+  <h2>Where the ATA 2026 guidelines rest on this physiology</h2>
+  <p class="sub">The 2026 recommendations read best alongside the mechanism behind them. The left column is what this page shows; the right column, what the guidelines say to do about it. Strength of recommendation and level of evidence are in the original document.</p>
+  <div class="tw"><table>
+    <tr><th style="width:44%">The physiological fact</th><th>What the guidelines say</th></tr>
+    <tr><td>TBG rises from week 7 and carries total T4 up to a plateau around week 16.</td><td>Without a laboratory- and trimester-specific reference interval, total T4 can be interpreted by raising the nonpregnant limit by 5% per week from week 7, to a maximum of +50% at week 16. TSH remains the best marker of maternal thyroid status.</td></tr>
+    <tr><td>hCG stimulates the TSH receptor and pushes TSH down at the end of the first trimester.</td><td>A TSH below 0.4 mU/L is common in normal pregnancy. Without a local interval, 0.1–4.0 mU/L can be used in the first and second trimesters. Gestational transient thyrotoxicosis and subclinical hyperthyroidism are not treated with antithyroid drugs; propranolol relieves palpitations.</td></tr>
+    <tr><td>The fetal brain makes its T3 from T4, and maternal T3 does not reach it.</td><td>Hypothyroidism in pregnancy is treated with levothyroxine alone: liothyronine (synthetic T3) and desiccated thyroid (animal thyroid extract containing T4 and T3) are not used. And T3, free or total, is not useful for monitoring Graves' disease in pregnancy.</td></tr>
+    <tr><td>Placental D3 degrades most of the T4 that crosses, so the fetus receives a fraction of the maternal hormone.</td><td>In Graves' disease treated with antithyroid drugs, the target is a maternal free T4 in the upper third of the reference range or slightly above: below that level the risk of fetal hypothyroidism increases.</td></tr>
+    <tr><td>Thionamides cross the placenta and treat the fetus along with the mother.</td><td>Monthly fetal ultrasound from 18–20 weeks in every woman taking antithyroid drugs. The block-and-replace regimen is not used in pregnancy, except in an already hypothyroid mother who needs the antithyroid drug to treat the fetus.</td></tr>
+    <tr><td>TRAb cross via FcRn, and IgG transfer increases considerably from 28 weeks.</td><td>Measure TRAb or TSI in the first trimester in every woman with current or past Graves' disease. If they exceed 3 times the upper limit of normal, repeat at 18–22 and 30–34 weeks and monitor the fetus by ultrasound. If they stay below that threshold in a euthyroid mother, fetal follow-up is discontinued.</td></tr>
+    <tr><td>The fetus depends entirely on maternal iodide, and renal loss increases in pregnancy.</td><td>Intake of 250 µg/day in pregnancy and lactation. A 150 µg/day supplement, ideally from 3 months before conception until the end of lactation. Avoid a sustained intake above 500 µg/day, and iodine loads unless medically indicated.</td></tr>
+    <tr><td>The immune tolerance of pregnancy lowers antibodies, and the immune system rebounds after delivery.</td><td>This explains why Graves' disease quiets down in pregnancy and relapses afterwards: the estimated risk of postpartum relapse is 25–55%. Hence thyroid function testing in the postpartum period.</td></tr>
+    <tr><td>Organogenesis coincides with the window of exposure to thionamides.</td><td>Switch from methimazole to propylthiouracil when planning pregnancy or as soon as it is confirmed, at a dose ratio of about 1:20, and continue it until 16 weeks. After that week there are no data to prefer one over the other.</td></tr>
+  </table></div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p class="sub">All checked against the primary source: the guidelines, in the full document; the rest, in PubMed, verifying bibliographic data, title and abstract content.</p>
+  <ol class="refs" lang="en">
+    <li>Korevaar TIM, Leung AM, et al. American Thyroid Association 2026 Guidelines for Thyroid Disease in Preconception, Pregnancy, and Postpartum. Thyroid 2026;36:481–544. <span>Read in the full document; replaces the 2017 ATA guidelines.</span></li>
+    <li>Glinoer D. The regulation of thyroid function in pregnancy: pathways of endocrine adaptation from physiology to pathology. Endocr Rev 1997;18:404–33. <a href="https://doi.org/10.1210/edrv.18.3.0300">doi</a> <span>— No abstract in PubMed: its bibliographic data were verified, not its content. ATA 2026 cites it for this same adaptation physiology.</span></li>
+    <li>Alexander EK, Marqusee E, Lawrence J, Jarolim P, Fischer GA, Larsen PR. Timing and magnitude of increases in levothyroxine requirements during pregnancy in women with hypothyroidism. N Engl J Med 2004;351:241–9. <a href="https://doi.org/10.1056/NEJMoa040079">doi</a></li>
+    <li>Contempré B, Jauniaux E, Calvo R, Jurkovic D, Campbell S, Morreale de Escobar G. Detection of thyroid hormones in human embryonic cavities during the first trimester of pregnancy. J Clin Endocrinol Metab 1993;77:1719–22. <a href="https://doi.org/10.1210/jcem.77.6.8263162">doi</a></li>
+    <li>Calvo RM et al. Fetal tissues are exposed to biologically relevant free thyroxine concentrations during early phases of development. J Clin Endocrinol Metab 2002;87:1768–77. <a href="https://doi.org/10.1210/jcem.87.4.8434">doi</a></li>
+    <li>Vulsma T, Gons MH, de Vijlder JJ. Maternal-fetal transfer of thyroxine in congenital hypothyroidism due to a total organification defect or thyroid agenesis. N Engl J Med 1989;321:13–6. <a href="https://doi.org/10.1056/NEJM198907063210103">doi</a></li>
+    <li>Thorpe-Beeston JG, Nicolaides KH, Felton CV, Butler J, McGregor AM. Maturation of the secretion of thyroid hormone and thyroid-stimulating hormone in the fetus. N Engl J Med 1991;324:532–6. <a href="https://doi.org/10.1056/NEJM199102213240805">doi</a></li>
+    <li>Szinnai G et al. Sodium/iodide symporter (NIS) gene expression is the limiting step for the onset of thyroid function in the human fetus. J Clin Endocrinol Metab 2007;92:70–6. <a href="https://doi.org/10.1210/jc.2006-1450">doi</a></li>
+    <li>Morreale de Escobar G, Obregón MJ, Escobar del Rey F. Role of thyroid hormone during early brain development. Eur J Endocrinol 2004;151 Suppl 3:U25–37. <a href="https://doi.org/10.1530/eje.0.151u025">doi</a></li>
+    <li>Patel J, Landers K, Li H, Mortimer RH, Richard K. Thyroid hormones and fetal neurological development. J Endocrinol 2011;209:1–8. <a href="https://doi.org/10.1530/JOE-10-0444">doi</a></li>
+    <li>Forhead AJ, Fowden AL. Thyroid hormones in fetal growth and prepartum maturation. J Endocrinol 2014;221:R87–R103. <a href="https://doi.org/10.1530/JOE-14-0025">doi</a></li>
+    <li>Mortimer RH, Galligan JP, Cannell GR, Addison RS, Roberts MS. Maternal to fetal thyroxine transmission in the human term placenta is limited by inner ring deiodination. J Clin Endocrinol Metab 1996;81:2247-9. <a href="https://doi.org/10.1210/jcem.81.6.8964859">doi</a></li>
+    <li>Koopdonk-Kool JM et al. Type II and type III deiodinase activity in human placenta as a function of gestational age. J Clin Endocrinol Metab 1996;81:2154-8. <a href="https://doi.org/10.1210/jcem.81.6.8964844">doi</a></li>
+    <li>Huang SA, Dorfman DM, Genest DR, Salvatore D, Larsen PR. Type 3 iodothyronine deiodinase is highly expressed in the human uteroplacental unit and in fetal epithelium. J Clin Endocrinol Metab 2003;88:1384-8. <a href="https://doi.org/10.1210/jc.2002-021291">doi</a></li>
+    <li>Hidal JT, Kaplan MM. Characteristics of thyroxine 5'-deiodination in cultured human placental cells. Regulation by iodothyronines. J Clin Invest 1985;76:947–55. <a href="https://doi.org/10.1172/JCI112094">doi</a></li>
+    <li>Chan S et al. Placental iodothyronine deiodinase expression in normal and growth-restricted human pregnancies. J Clin Endocrinol Metab 2003;88:4488–95. <a href="https://doi.org/10.1210/jc.2003-030228">doi</a></li>
+    <li>Loubiere LS et al. Expression of thyroid hormone transporters in the human placenta and changes associated with intrauterine growth restriction. Placenta 2010;31:295-304. <a href="https://doi.org/10.1016/j.placenta.2010.01.013">doi</a></li>
+    <li>Landers KA et al. Carrier-mediated thyroid hormone transport into placenta by placental transthyretin. J Clin Endocrinol Metab 2009;94:2610-6. <a href="https://doi.org/10.1210/jc.2009-0048">doi</a></li>
+    <li>Richard K et al. Ontogeny of iodothyronine deiodinases in human liver. J Clin Endocrinol Metab 1998;83:2868-74. <a href="https://doi.org/10.1210/jcem.83.8.5032">doi</a></li>
+    <li>Chan S et al. Early expression of thyroid hormone deiodinases and receptors in human fetal cerebral cortex. Brain Res Dev Brain Res 2002;138:109-16. <a href="https://doi.org/10.1016/s0165-3806(02)00459-5">doi</a></li>
+    <li>Forhead AJ, Curtis K, Kaptein E, Visser TJ, Fowden AL. Developmental control of iodothyronine deiodinases by cortisol in the ovine fetus and placenta near term. Endocrinology 2006;147:5988-94. <a href="https://doi.org/10.1210/en.2006-0712">doi</a></li>
+    <li>Capelo LP et al. Deiodinase-mediated thyroid hormone inactivation minimizes thyroid hormone signaling in the early development of fetal skeleton. Bone 2008;43:921-30. <a href="https://doi.org/10.1016/j.bone.2008.06.020">doi</a></li>
+    <li>López-Espíndola D et al. Thyroid hormone availability in the human fetal brain: novel entry pathways and role of radial glia. Brain Struct Funct 2019;224:2103–19. <a href="https://doi.org/10.1007/s00429-019-01896-8">doi</a></li>
+    <li>Freitas BCG et al. Paracrine signaling by glial cell-derived triiodothyronine activates neuronal gene expression in the rodent brain and human cells. J Clin Invest 2010;120:2206–17. <a href="https://doi.org/10.1172/JCI41977">doi</a></li>
+    <li>Kester MH et al. Iodothyronine levels in the human developing brain: major regulatory roles of iodothyronine deiodinases in different areas. J Clin Endocrinol Metab 2004;89:3117–28. <a href="https://doi.org/10.1210/jc.2003-031832">doi</a></li>
+    <li>Gereben B et al. Selective proteolysis of human type 2 deiodinase: a novel ubiquitin-proteasomal mediated mechanism for regulation of hormone activation. Mol Endocrinol 2000;14:1697–708. <a href="https://doi.org/10.1210/mend.14.11.0558">doi</a></li>
+    <li>Chattergoon NN et al. Thyroid hormone drives fetal cardiomyocyte maturation. FASEB J 2012;26:397–408. <a href="https://doi.org/10.1096/fj.10-179895">doi</a></li>
+    <li>Segar JL et al. Thyroid hormone is required for growth adaptation to pressure load in the ovine fetal heart. Exp Physiol 2013;98:722–33. <a href="https://doi.org/10.1113/expphysiol.2012.069435">doi</a></li>
+    <li>Chan SY, Vasilopoulou E, Kilby MD. The role of the placenta in thyroid hormone delivery to the fetus. Nat Clin Pract Endocrinol Metab 2009;5:45–54. <a href="https://doi.org/10.1038/ncpendmet1026">doi</a></li>
+    <li>Eerdekens A et al. The placenta in fetal thyroid hormone delivery: from normal physiology to adaptive mechanisms in complicated pregnancies. J Matern Fetal Neonatal Med 2020;33:3857–66. <a href="https://doi.org/10.1080/14767058.2019.1586875">doi</a></li>
+    <li>Malek A, Sager R, Kuhn P, Nicolaides KH, Schneider H. Evolution of maternofetal transport of immunoglobulins during human pregnancy. Am J Reprod Immunol 1996;36:248–55. <a href="https://doi.org/10.1111/j.1600-0897.1996.tb00172.x">doi</a></li>
+    <li>Weetman AP et al. Thyroid-stimulating antibody activity between different immunoglobulin G subclasses. J Clin Invest 1990;86:723–7. <a href="https://doi.org/10.1172/JCI114768">doi</a></li>
+    <li>Palmeira P et al. IgG placental transfer in healthy and pathological pregnancies. Clin Dev Immunol 2012;2012:985646. <a href="https://doi.org/10.1155/2012/985646">doi</a></li>
+    <li>Mortimer RH et al. Methimazole and propylthiouracil equally cross the perfused human term placental lobule. J Clin Endocrinol Metab 1997;82:3099–102. <a href="https://doi.org/10.1210/jcem.82.9.4210">doi</a></li>
+    <li>Téllez Téllez R et al. Long-term environmental exposure to perchlorate through drinking water and thyroid function during pregnancy and the neonatal period. Thyroid 2005;15:963–75. <a href="https://doi.org/10.1089/thy.2005.15.963">doi</a></li>
+    <li>Bernal J, Pekonen F. Ontogenesis of the nuclear 3,5,3'-triiodothyronine receptor in the human fetal brain. Endocrinology 1984;114:677–9. <a href="https://doi.org/10.1210/endo-114-2-677">doi</a></li>
+    <li>Ferreiro B, Bernal J, Goodyer CG, Branchard CL. Estimation of nuclear thyroid hormone receptor saturation in human fetal brain and lung during early gestation. J Clin Endocrinol Metab 1988;67:853–6. <a href="https://doi.org/10.1210/jcem-67-4-853">doi</a></li>
+    <li>Iskaros J et al. Thyroid hormone receptor gene expression in first trimester human fetal brain. J Clin Endocrinol Metab 2000;85:2620–3. <a href="https://doi.org/10.1210/jcem.85.7.6766">doi</a></li>
+    <li>Chan SY et al. The expression of thyroid hormone transporters in the human fetal cerebral cortex during early development and in N-Tera-2 neurodifferentiation. J Physiol 2011;589:2827–45. <a href="https://doi.org/10.1113/jphysiol.2011.207290">doi</a></li>
+    <li>Zhang J, Lazar MA. The mechanism of action of thyroid hormones. Annu Rev Physiol 2000;62:439–66. <a href="https://doi.org/10.1146/annurev.physiol.62.1.439">doi</a></li>
+    <li>Cheng SY, Leonard JL, Davis PJ. Molecular aspects of thyroid hormone actions. Endocr Rev 2010;31:139–70. <a href="https://doi.org/10.1210/er.2009-0007">doi</a></li>
+    <li>Göthe S et al. Mice devoid of all known thyroid hormone receptors are viable but exhibit disorders of the pituitary-thyroid axis, growth, and bone maturation. Genes Dev 1999;13:1329–41. <a href="https://doi.org/10.1101/gad.13.10.1329">doi</a></li>
+    <li>Flamant F et al. Congenital hypothyroid Pax8(-/-) mutant mice can be rescued by inactivating the TRalpha gene. Mol Endocrinol 2002;16:24–32. <a href="https://doi.org/10.1210/mend.16.1.0766">doi</a></li>
+    <li>Alvarez-Dolado M et al. Thyroid hormone regulates reelin and dab1 expression during brain development. J Neurosci 1999;19:6979–93. <a href="https://doi.org/10.1523/JNEUROSCI.19-16-06979.1999">doi</a></li>
+    <li>Farwell AP, Dubord-Tomasetti SA, Pietrzykowski AZ, Leonard JL. Dynamic nongenomic actions of thyroid hormone in the developing rat brain. Endocrinology 2006;147:2567–74. <a href="https://doi.org/10.1210/en.2005-1272">doi</a></li>
+    <li>Bergh JJ et al. Integrin alphaVbeta3 contains a cell surface receptor site for thyroid hormone that is linked to activation of mitogen-activated protein kinase and induction of angiogenesis. Endocrinology 2005;146:2864–71. <a href="https://doi.org/10.1210/en.2005-0102">doi</a></li>
+    <li>Lin HY et al. L-Thyroxine vs. 3,5,3'-triiodo-L-thyronine and cell proliferation: activation of mitogen-activated protein kinase and phosphatidylinositol 3-kinase. Am J Physiol Cell Physiol 2009;296:C980–91. <a href="https://doi.org/10.1152/ajpcell.00305.2008">doi</a></li>
+    <li>Wrutniak-Cabello C, Casas F, Cabello G. Thyroid hormone action in mitochondria. J Mol Endocrinol 2001;26:67–77. <a href="https://doi.org/10.1677/jme.0.0260067">doi</a></li>
+    <li>Weitzel JM, Iwen KA. Coordination of mitochondrial biogenesis by thyroid hormone. Mol Cell Endocrinol 2011;342:1–7. <a href="https://doi.org/10.1016/j.mce.2011.05.009">doi</a></li>
+    <li>Harper ME, Brand MD. The quantitative contributions of mitochondrial proton leak and ATP turnover reactions to the changed respiration rates of hepatocytes from rats of different thyroid status. J Biol Chem 1993;268:14850–60. <a href="https://pubmed.ncbi.nlm.nih.gov/8392060/">PubMed</a></li>
+    <li>Martinez B et al. Thyroid hormone regulates oxidative phosphorylation in the cerebral cortex and striatum of neonatal rats. J Neurochem 2001;78:1054–63. <a href="https://doi.org/10.1046/j.1471-4159.2001.00487.x">doi</a></li>
+  </ol>
+</section>
+<footer>The curves and the particle flow are schematic: they reproduce the shape and timing described in the literature, not laboratory values. Weeks are gestational age from the last menstrual period. The ATA 2026 guidelines are the governing reference for values and physiological changes; earlier literature appears only where the guidelines are silent, never to contradict or qualify them. Their strengths of recommendation and levels of evidence are in the original document: this page explains the physiology and does not replace a clinical protocol.</footer>
+<section class="lic">
+  <p><b>© 2026 Carola Goecke and Pablo Moore.</b> Universidad San Sebastián, Patagonia Campus · Puerto Montt Hospital, Chile.</p>
+  <p><span class="cc">CC BY-NC-ND 4.0</span> You may share and redistribute this page in any medium, provided you give credit to the authors. Commercial use and distribution of modified or derivative versions are not permitted. Full terms at <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener">creativecommons.org/licenses/by-nc-nd/4.0</a>.</p>
+  <p>How to cite:
+  <span class="cita">Goecke C, Moore P. Thyroid physiology in pregnancy: mother, placenta and fetus [Internet]. 2026 [cited &lt;year month day&gt;]. Available from: https://pablomoro.github.io/tiroides-embarazo/</span></p>
+  <p>English version of the Spanish original, "Fisiología tiroidea durante el embarazo: madre, placenta y feto". The works cited belong to their respective authors and publishers; this license covers only the text, figures and code of this page.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+const TIS=[
+ {id:"ctx",ent:[692,186],fent:[714,250],ins:[[714,202]],conv:w=>w>=7,lvl:w=>ss(10,20,w),low:null,
+  note:w=>w<7?"no data before week 7":w<20?"D2 active: T4 → T3":"D2: T4 → T3"}
+];
+const GEO={ctx:[792,186,112,76]};
+const jit=(x,y,r)=>{const a=Math.random()*6.283,d=Math.sqrt(Math.random())*r;return [x+d*Math.cos(a),y+d*Math.sin(a)]};
+const rest=t=>{if(t.id==="ctx")return jit(744,208,5);const g=GEO[t.id],a=(Math.random()<.5?30:210)+Math.random()*120,r=.5+Math.random()*.3,q=a*Math.PI/180;return [g[0]+g[2]*r*Math.cos(q),g[1]-g[3]*r*Math.sin(q)]};
+const toTis=(t,outer)=>({t,pts:outer.concat([t.ent])});
+const finalCls=(t,w)=>t.conv(w)?"p-t3":t.low;
+const swTo=(t,i)=>w=>{const c=finalCls(t,w);return c?{[i]:c}:null};
+const fetPath=()=>{const t=TIS[0],s=[700+(Math.random()-.5)*16,362],m=[(s[0]+t.fent[0])/2+(Math.random()-.5)*36,(s[1]+t.fent[1])/2];return {t,pts:[s,m,t.fent]}};
+const mixT3=x=>"color-mix(in srgb,var(--t3) "+x.toFixed(1)+"%,color-mix(in srgb,var(--fet) 30%,var(--surface)))";
+const C={
+  hcg:w=>w<10?ss(3.5,10,w):0.15+0.85*Math.exp(-Math.pow((w-10)/5,2)),
+  tbg:w=>1+1.3*ss(5,18,w),
+  tt4:w=>1+0.5*ss(6,16,w),
+  ft4:w=>1+0.12*C.hcg(w)-0.15*ss(14,32,w),
+  tsh:w=>1-0.62*C.hcg(w),
+  fT4:w=>Math.pow(cl((w-11)/29),0.8),
+  fFT4:w=>ss(11,34,w),
+  fT3:w=>0.12*ss(12,30,w)+0.88*Math.pow(ss(30,40,w),1.5),
+  frT3:w=>1.5*ss(11,20,w)-0.5*ss(26,40,w),
+  fTSH:w=>0.3*ss(10,14,w)+0.7*ss(16,28,w),
+  igg:w=>{const A=[[4,0],[12,0],[17,.05],[22,.10],[30,.50],[36,.80],[40,1.25]];for(let i=1;i<A.length;i++){const[a,fa]=A[i-1],[b,fb]=A[i];if(w<=b)return fa+(fb-fa)*(w-a)/(b-a)}return 1.25},
+  matFrac:w=>1-0.75*ss(11,36,w)
+};
+const STG=[
+ {a:4,t:"Weeks 4–6: maternal demand starts before the fetus does",
+  m:"hCG rises and estrogens begin to raise TBG. The thyroid must produce more T4 to maintain the free fraction; in treated hypothyroidism the levothyroxine requirement is already rising.",
+  p:"The trophoblast expresses D3 and transporters from the outset. Maternal T4 is already present in coelomic fluid.",
+  f:"The thyroid primordium appears in the floor of the pharynx (weeks 3–4) and begins to descend. It produces no hormone."},
+ {a:7,t:"Weeks 7–9: an embryo that depends entirely on the mother",
+  m:"TSH falling because of hCG. Total T4 rises by about 5% per week.",
+  p:"All embryonic T4 crosses the trophoblast; D3 keeps the embryo's circulating T3 low.",
+  f:"The thyroid reaches its pretracheal position (week 7) and synthesizes thyroglobulin, not yet iodinated. Nuclear TR appear in the brain (weeks 8–10) and neuronal migration begins."},
+ {a:10,t:"Weeks 10–12: hCG peak, the fetal thyroid starts up",
+  m:"TSH nadir and a slight rise in free T4. At the extreme, gestational transient thyrotoxicosis, which must be distinguished from Graves' disease.",
+  p:"Peak hCG production. Iodide keeps crossing the placenta, and the fetus can now use it.",
+  f:"Around week 11 the thyroid expresses NIS, forms follicles, takes up iodine and secretes its first T4. The fetal pituitary produces TSH, still without mature hypothalamic control."},
+ {a:13,t:"Weeks 13–17: the brain makes its T3 from maternal T4",
+  m:"hCG falls and TSH recovers. TBG and total T4 reach their plateau around week 16.",
+  p:"Placental mass grows and with it total D3 activity. IgG transfer is still low.",
+  f:"Little production of its own. Cortical T3 rises through local D2 despite minimal serum T3; neuronal migration is in full swing. Maternal hypothyroxinemia in this window cannot be made up for later."},
+ {a:18,t:"Weeks 18–22: the fetal axis matures",
+  m:"Steady state: total T4 at 1.5 times prepregnancy, free T4 slowly falling.",
+  p:"Fetal IgG reaches 5–10% of maternal. With high titers, stimulating TRAb (IgG1, the subclass that crosses best) now meet a fetal TSH receptor that responds.",
+  f:"The pituitary portal system is complete; fetal TSH rises and the TSH receptor responds. The fetal thyroid comes under its own control and can be stimulated by TRAb: the window in which fetal hyperthyroidism begins."},
+ {a:23,t:"Weeks 23–30: growing fetal contribution",
+  m:"Renal iodine clearance remains high; iodine intake is sustaining two glands.",
+  p:"Fetal IgG reaches about half of maternal by week 30.",
+  f:"Total and free T4 rise steadily; free T4 approaches the adult range. Intense synaptogenesis and myelination begin. Serum T3 stays low and rT3 high because of D3."},
+ {a:31,t:"Weeks 31–36: prepartum maturation",
+  m:"Free T4 at its lowest point, depending on the method. TSH close to prepregnancy.",
+  p:"Accelerated IgG transfer; D3 activity per gram of tissue declines.",
+  f:"Fetal total and free T4 keep rising. Hepatic D3 falls almost to nothing and circulating T3 rises: lung, liver and heart mature."},
+ {a:37,t:"Weeks 37–40: preparing for birth",
+  m:"The mother still supplies T4: this is what protects the newborn with congenital hypothyroidism until delivery.",
+  p:"Fetal IgG exceeds maternal by 20–30%; the newborn inherits the full TRAb load.",
+  f:"Prepartum rise in T3. At birth: TSH surge at 30 minutes, peak T4 and T3 at 24–36 hours, brown fat thermogenesis. The maternal thionamide is then cleared within days, while TRAb persist for weeks."}
+];
+
+/* curvas */
+function chart(svg,ymax,ticks,fmt,series,area,ylab){
+  const L=ylab?48:34,R=8,T=8,B=22,W=420-L-R,H=190-T-B;
+  const x=w=>L+(w-4)/36*W, y=v=>T+(1-v/ymax)*H;
+  let s="";
+  if(ylab)s+=`<text class="ylab" x="12" y="${T+H/2}" text-anchor="middle" transform="rotate(-90,12,${T+H/2})">${ylab}</text>`;
+  ticks.forEach(v=>{s+=`<line class="ax" x1="${L}" x2="${L+W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-5}" y="${y(v)+3}" text-anchor="end">${fmt(v)}</text>`});
+  [4,10,16,22,28,34,40].forEach(w=>{s+=`<text x="${x(w)}" y="${190-6}" text-anchor="middle">${w}</text>`});
+  const pts=f=>{let d="";for(let w=4;w<=40.01;w+=0.5)d+=(d?"L":"M")+x(w).toFixed(1)+","+y(f(w)).toFixed(1);return d};
+  if(area){s+=`<path d="${pts(w=>area.f(w)*ymax*0.95)}L${x(40)},${y(0)}L${x(4)},${y(0)}Z" style="fill:var(${area.c});stroke:none;opacity:.18"/>`}
+  series.forEach(o=>{s+=`<path d="${pts(o.f)}" style="stroke:var(${o.c})" ${o.d?'stroke-dasharray="5 4"':''}/>`});
+  s+=`<line class="cur" y1="${T}" y2="${T+H}"/>`;
+  svg.innerHTML=s; const cur=svg.querySelector(".cur");
+  return w=>{cur.setAttribute("x1",x(w));cur.setAttribute("x2",x(w))};
+}
+const curM=chart($("cM"),2.5,[0.5,1,1.5,2,2.5],v=>"×"+String(v),
+  [{f:C.tbg,c:"--muted"},{f:C.tt4,c:"--t4"},{f:C.ft4,c:"--t4",d:1},{f:C.tsh,c:"--tsh"}],{f:C.hcg,c:"--hcg"},"× prepregnancy value");
+const curF=chart($("cF"),1.6,[0,0.5,1,1.5],v=>Math.round(v*100)+"%",
+  [{f:C.frT3,c:"--muted"},{f:C.fT4,c:"--t4"},{f:C.fFT4,c:"--t4",d:1},{f:C.fT3,c:"--t3"},{f:C.fTSH,c:"--tsh"}],null,"% of term value");
+
+document.querySelectorAll(".trk .b[data-a]").forEach(b=>{const a=+b.dataset.a,e=+b.dataset.b;b.style.left=(a-4)/36*100+"%";b.style.width=(e-a)/36*100+"%"});
+
+/* estado */
+let week=4,playing=!matchMedia("(prefers-reduced-motion:reduce)").matches,speed=1,stage=-1;
+if(!playing)week=12;
+const x1=v=>"×"+v.toFixed(2), pc=v=>Math.round(v*100)+"%";
+function render(){
+  const w=week;
+  $("rng").value=w;
+  $("wkN").textContent="Week "+Math.floor(w);
+  $("wkT").textContent=w<14?"1st trimester":w<28?"2nd trimester":"3rd trimester";
+  $("play").textContent=playing?"Pause":(w>=40?"Restart":"Play");
+  $("rTBG").textContent=x1(C.tbg(w));$("rTT4").textContent=x1(C.tt4(w));$("rFT4").textContent=x1(C.ft4(w));$("rTSH").textContent=x1(C.tsh(w));
+  $("rHCG").textContent=pc(C.hcg(w));$("rIGG").textContent="≈ "+pc(C.igg(w));
+  $("rfT4").textContent=pc(C.fT4(w));$("rfT3").textContent=pc(C.fT3(w));$("rfTSH").textContent=pc(C.fTSH(w));
+  const mf=C.matFrac(w);$("oBar").style.width=mf*100+"%";
+  $("oTxt").textContent=w<11?"entirely maternal":w<20?"mostly maternal":w<30?"mixed":"mostly fetal, with a persisting maternal contribution";
+  curM(w);curF(w);$("gantt").style.setProperty("--cur",(w-4)/36);
+  $("mthy").setAttribute("transform","scale("+(1+0.13*ss(5,20,w))+")");
+  $("hcgS").setAttribute("r",7+11*C.hcg(w));
+  $("d3c").setAttribute("r",24+10*ss(6,36,w));
+  TIS.forEach(t=>{$("t_"+t.id).style.fill=mixT3(55*t.lvl(w));$("n_"+t.id).textContent=t.note(w)});
+  $("fpit").setAttribute("opacity",0.2+0.8*ss(8,18,w));
+  $("ftshL").setAttribute("opacity",C.fTSH(w)>0.04?Math.min(1,0.25+C.fTSH(w)):0);
+  const ty=308+72*ss(4,7,w);
+  $("fthyG").setAttribute("transform","translate(700,"+ty+")");
+  $("fthy").setAttribute("transform","scale("+(0.5+0.7*ss(4,36,w))+")");
+  $("fthy").setAttribute("opacity",0.35+0.65*ss(7,12,w));
+  $("fnis").setAttribute("transform","translate("+(700-23*(0.5+0.7*ss(4,36,w)))+","+ty+")");
+  $("fnis").setAttribute("opacity",ss(10,11,w));
+  $("fthyT").textContent=w<7?"primordium migrating":w<11?"in position, no synthesis":w<18?"takes up iodine, secretes T4":"under fetal TSH control";
+  let i=0;STG.forEach((s,k)=>{if(w>=s.a)i=k});
+  if(i!==stage){stage=i;const s=STG[i];$("nT").textContent=s.t;$("nM").textContent=s.m;$("nP").textContent=s.p;$("nF").textContent=s.f}
+  render2(w);
+}
+
+/* partículas */
+const NS="http://www.w3.org/2000/svg",layer=$("pt"),P=[];
+const prod=w=>1+0.5*ss(5,16,w);
+const deg=w=>0.8+0.5*ss(6,36,w);
+const toCb=w=>w<20?"p-rt3":"p-t3";
+const E=[
+ {c:"p-hcg",r:3,v:70,rate:w=>2.6*C.hcg(w),path:()=>[[452,70],[320,100],[190,150]]},
+ {c:"p-i",r:3,v:55,rate:()=>1.4,path:()=>[[40,440],[110,320],[160,200]]},
+ {c:"p-t4",r:4,v:55,rate:w=>2.2*prod(w)*deg(w),path:()=>[[184,182],[280,206],[378,201],[440,262],[462,288],[466,318],[452,366]],sw:{4:"p-rt3"}},
+ {c:"p-t4",r:4,v:55,rate:w=>0.8*prod(w),path:()=>toTis(TIS[0],[[184,182],[280,206],[378,201],[452,246],[582,201],[636,192]])},
+ {c:"p-i",r:3,v:55,rate:()=>1.2,path:w=>w<11?[[40,440],[250,400],[378,379],[582,379],[650,384]]:[[40,440],[250,400],[378,379],[582,379],[640,381],[700-23*(0.5+0.7*ss(4,36,w)),380]]},
+ {c:"p-t4f",r:4,v:48,rate:w=>3*C.fT4(w),path:fetPath},
+ {c:"p-tsh",r:3.2,v:38,rate:w=>2.2*C.tsh(w),path:()=>[[96,84],[112,106],[132,128],[148,142]]},
+ {c:"p-tshf",r:3.8,v:38,rate:w=>2.6*C.fTSH(w),path:w=>{const ty=308+72*ss(4,7,w);return [[657,313],[674,336],[688,356],[696,ty-21]]}},
+];
+E.forEach(e=>e.acc=Math.random());
+function spawn(e){
+  const r=e.path(week),pts=r.t?r.pts.concat([rest(r.t)]):r,seg=[];let len=0;
+  const swv=r.t?null:(typeof e.sw==="function"?e.sw(week):e.sw);
+  for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);len+=d}
+  const el=document.createElementNS(NS,"circle");el.setAttribute("r",e.r);el.setAttribute("class",e.c);layer.appendChild(el);
+  P.push({el,pts,seg,len,d:0,v:e.v*(0.85+0.3*Math.random()),off:(Math.random()-0.5)*10,ph:Math.random()*6.28,sw:swv,cur:e.c,tis:r.t||null,hold:0});
+}
+function step(dt,t){
+  if(P.length<140)E.forEach(e=>{e.acc+=e.rate(week)*dt;while(e.acc>=1){e.acc-=1;spawn(e)}});
+  for(let k=P.length-1;k>=0;k--){
+    const p=P[k];p.d+=p.v*dt;
+    if(p.d>=p.len){
+      if(!p.tis){p.el.remove();P.splice(k,1);continue}
+      p.hold+=dt;const e=p.pts[p.pts.length-1];let x=e[0],y=e[1],life=3.2;
+      if(p.hold>0.6){const c=finalCls(p.tis,week);if(c&&c!==p.cur){p.cur=c;p.el.setAttribute("class",c)}}
+      if(p.tis.id==="ctx"&&p.cur==="p-t3"){
+        /* la T3 hecha en la glía pasa a la neurona vecina */
+        if(!p.n)p.n=jit(840,206,3.5);
+        const u=Math.max(0,Math.min(1,(p.hold-1.0)/1.1)),s=u*u*(3-2*u);
+        x=e[0]+(p.n[0]-e[0])*s;y=e[1]+(p.n[1]-e[1])*s-10*Math.sin(Math.PI*s);life=4.2}
+      p.el.setAttribute("cx",x);p.el.setAttribute("cy",y);
+      p.el.setAttribute("opacity",Math.min(1,(life-p.hold)/0.7));
+      if(p.hold>=life){p.el.remove();P.splice(k,1)}
+      continue}
+    let d=p.d,i=0;while(d>p.seg[i]){d-=p.seg[i];i++}
+    const a=p.pts[i],b=p.pts[i+1],f=d/p.seg[i],nx=-(b[1]-a[1])/p.seg[i],ny=(b[0]-a[0])/p.seg[i];
+    const o=(p.off*Math.sin(Math.PI*p.d/p.len)+3*Math.sin(p.ph+t*2.2))*(p.tis?Math.min(1,(p.len-p.d)/40):1);
+    p.el.setAttribute("cx",a[0]+(b[0]-a[0])*f+nx*o);p.el.setAttribute("cy",a[1]+(b[1]-a[1])*f+ny*o);
+    if(p.sw){let c=null;for(const key in p.sw)if(i>=+key)c=p.sw[key];if(c&&c!==p.cur){p.cur=c;p.el.setAttribute("class",c)}}
+    p.el.setAttribute("opacity",p.tis?Math.min(1,p.d/10):Math.min(1,p.d/10,(p.len-p.d)/16));
+  }
+}
+/* figura celular: accion de la T3 */
+const S2=[
+ {
+  "a": 4,
+  "t": "Weeks 4–6: no measurements in the human brain yet",
+  "h": "All the hormone available is maternal: T4 is present in coelomic fluid from 6 weeks (Contempré 1993). Studies of the human brain start at 7 weeks; before that there are no measurements of receptors, deiodinases or transporters.",
+  "m": "The mechanism shown in the figure, with the receptor on DNA and the exchange of corepressors for coactivators, was described in cells and in mice, not in human embryos (Zhang and Lazar 2000)."
+ },
+ {
+  "a": 7,
+  "t": "Weeks 7–8: the machinery appears",
+  "h": "In the cortex, D2 and D3 mRNA and D2 activity are present from 7–8 weeks (Chan 2002). From the first trimester, MCT8 and MCT10 are found in the microvasculature and in still-undifferentiated cells, and OATP1C1 mRNA is lower than in the adult (Chan 2011). TRα1 and TRβ1 mRNA is detected from 8.1 weeks (Iskaros 2000).",
+  "m": "That T3 made by glia switches on genes in the neighboring neuron was shown in a coculture of human glioma and neuroblastoma cells; regulation of this pathway was also seen in rat and mouse models (Freitas 2010)."
+ },
+ {
+  "a": 9,
+  "t": "Weeks 9–13: few receptors, most of them empty",
+  "h": "Between weeks 9 and 13 only 12–27% of nuclear receptors have T3 bound, and free T3 in the nucleus is about 3 times that in the cytosol (Ferreiro 1988). At 10 weeks the receptor is very scarce (Bernal and Pekonen 1984). TRα transcripts increase about 8-fold between 8 and 14 weeks (Iskaros 2000). All T4 is maternal until weeks 10–12.",
+  "m": "The empty receptor has an effect of its own: it represses transcription (Zhang and Lazar 2000). In the mouse, lack of hormone does more harm than lack of receptor (Göthe 1999), and the mouse with no thyroid survives if TRα is inactivated as well (Flamant 2002)."
+ },
+ {
+  "a": 14,
+  "t": "Weeks 14–16: the receptor increases tenfold",
+  "h": "The concentration of the nuclear receptor increases 10-fold between weeks 10 and 16, the period when neuroblasts multiply. The brain contains T4 and T3; the other tissues, only T4 (Bernal and Pekonen 1984). D2 mRNA increases at 15–16 weeks (Chan 2002). Across the 14 to 38 weeks studied, MCT8, OATP1C1, D2 and D3 are located along the radial glia and at the brain barriers (López-Espíndola 2019).",
+  "m": "In the rat, T4 and rT3, but not T3, regulate actin polymerization in the developing brain (Farwell 2006). How much this matters for human radial migration, which is under way in these weeks, is not known."
+ },
+ {
+  "a": 17,
+  "t": "Weeks 17–20: cortical T3 exceeds adult levels",
+  "h": "Cortical T3 rises between weeks 13 and 20 until it exceeds adult levels, despite low circulating T3. D2 activity is considerable and correlates with T4; cortical D3 is very low (Kester 2004). Receptor occupancy has not been measured after week 13: the figure raises it together with the measured T3.",
+  "m": "On binding T3, the receptor releases the corepressor complex and recruits coactivators: the gene goes from off to on (Zhang and Lazar 2000)."
+ },
+ {
+  "a": 21,
+  "t": "Weeks 21–29: each region keeps its own timetable",
+  "h": "In the cerebellum, brainstem, hippocampus and other regions with high D3, T3 stays low and rises only when D3 falls, after mid-gestation (Kester 2004). The fetal thyroid supplies a growing share of T4.",
+  "m": "Which genes respond depends on timing: in the hypothyroid rat, reelin, which is needed for neuronal migration, is low around birth and high a few days later (Alvarez-Dolado 1999)."
+ },
+ {
+  "a": 30,
+  "t": "Weeks 30–40: circulating T3 rises",
+  "h": "Circulating T3 rises as liver D3 falls. For this stretch there are no human series on the receptor, its occupancy or its target genes: the figure keeps the state of the preceding weeks.",
+  "m": "The pathways outside the nucleus (integrin, actin, mitochondria) have no gestational timetable: they were described in cell lines and in animals."
+ }
+];
+const TX2={"d2pre": "no data before week 7", "src": "and fetal", "nn": ["no human data before week 7", "receptor mRNA detectable", "few receptors; 12–27% with T3 bound", "receptor increases tenfold (weeks 10 to 16)", "more receptors occupied as T3 rises"]};
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const SL=[],ORD=[2,7,1,3,6,8,0,4,5,9],L2=$("pt2"),P2=[];
+(function(){const X=[602,662,722,782,842];let s="";
+  for(let k=0;k<10;k++){const x=X[k%5],y=k<5?186:276;
+    s+=`<g class="u hid" id="u${k}"><rect class="cor" x="${x-18}" y="${y-28}" width="24" height="8" rx="4"/><rect class="coa" x="${x-20}" y="${y-30}" width="28" height="10" rx="5"/><rect class="tr" x="${x-13}" y="${y-18}" width="14" height="16" rx="3"/><rect class="rxr" x="${x+3}" y="${y-14}" width="12" height="12" rx="3"/><circle class="p-t3 lig" cx="${x-6}" cy="${y-10}" r="4"/><path class="rna" d="M${x-10},${y+11} q4,-6 8,0 t8,0 t8,0 t8,0"/></g>`;
+    SL.push({k,rank:ORD.indexOf(k),x:x-6,y:y-10,st:0,t:0,b:0,p:null})}
+  $("slots").innerHTML=s;SL.forEach(o=>o.el=$("u"+o.k))})();
+if(RM)$("stage2").classList.add("rm");
+const nTR=w=>w<7?0:1+Math.round(9*cl((w-10)/6));        /* receptor: x10 entre las semanas 10 y 16; antes de la 9, solo ARNm */
+const occ=w=>w<9?0:0.2+0.5*ss(13,20,w);                /* 12-27 % medido (sem 9-13); despues, esquematico */
+const pcv=w=>w<7?0:0.35+0.65*ss(12,20,w);              /* T4 -> T3 por D2: T3 de la corteza en alza, sem 13-20 */
+let stage2=-1,acc2=Math.random(),vis2=true,cool2=0;
+if("IntersectionObserver" in window)new IntersectionObserver(e=>{vis2=e[0].isIntersecting}).observe($("stage2"));
+function render2(w){
+  const od=0.25+0.75*ss(6.5,7,w);
+  $("s2d2").setAttribute("r",w<7?16:18+10*ss(8,18,w));
+  ["s2d2","s2d2t","s2g1","s2d3","s2d3l","s2d3t"].forEach(i=>$(i).setAttribute("opacity",od));
+  $("s2d2n").textContent=w<7?TX2.d2pre:"T4 → T3";
+  $("s2src").textContent=w<12?"":TX2.src;
+  $("s2nn").textContent=TX2.nn[w<7?0:w<9?1:w<13.5?2:w<16?3:4];
+  let i=0;S2.forEach((s,k)=>{if(w>=s.a)i=k});
+  if(i!==stage2){stage2=i;const s=S2[i];$("n2T").textContent=s.t;$("n2H").textContent=s.h;$("n2M").textContent=s.m}
+  if(RM){const n=nTR(w),k=Math.max(w>=9&&n?1:0,Math.round(n*occ(w)));
+    SL.forEach(s=>{s.el.classList.toggle("hid",s.rank>=n);s.el.classList.toggle("pre",s.rank<n&&w<9);s.el.classList.toggle("on",s.rank<k)})}
+}
+function go(p,pts,done){p.pts=pts;p.seg=[];p.len=0;
+  for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])||0.01;p.seg.push(d);p.len+=d}
+  p.d=0;p.done=done;p.x=pts[0][0];p.y=pts[0][1]}
+function mk(c,r,pts,v,done){const el=document.createElementNS(NS,"circle");el.setAttribute("r",r);el.setAttribute("class",c);el.setAttribute("opacity",0);L2.appendChild(el);
+  const p={el,v,ph:Math.random()*6.28,hold:0,fade:0};P2.push(p);go(p,pts,done);return p}
+function kill(p,t,drift){p.fade=t||0.6;p.ft=p.fade;p.done=null;p.bound=0;p.drift=drift||null}
+function release(s){s.el.classList.remove("on");const p=s.p;s.p=null;s.st=0;if(p){p.slot=null;kill(p,0.9,[-8+16*Math.random(),13])}}
+function atD2(p){
+  /* si hay receptores esperando, la D2 convierte casi todo lo que llega */
+  if(Math.random()>=(SL.some(s=>s.st===1)?0.9:pcv(week))){kill(p,0.9);return}
+  p.hold=0.25;p.after=q=>{q.el.setAttribute("class","p-t3");q.born=1;q.v=85;go(q,[[q.x,q.y],[334,208],[388,201],[424,201],[448,201]],atNeu)}}
+function atNeu(p){
+  const s=SL.find(o=>o.st===1&&!o.el.classList.contains("hid"));
+  if(s){s.st=2;s.p=p;p.slot=s;p.v=150;go(p,[[p.x,p.y],[500,201+(s.y-201)*0.35],[s.x,s.y]],bind);return}
+  if(Math.random()<0.22){go(p,[[p.x,p.y],[462,250],jit(474,298,5)],q=>{q.el.setAttribute("class","p-rt3");kill(q,1.2)});return}
+  go(p,[[p.x,p.y],[528+42*Math.random(),150+125*Math.random()]],q=>kill(q,1))}
+function bind(p){const s=p.slot;
+  if(!s||s.st!==2||s.el.classList.contains("hid")){if(s){s.st=0;s.p=null}p.slot=null;kill(p);return}
+  s.st=3;s.t=nTR(week)<=2?3:4+4*Math.random();s.b=0;p.bound=1;p.el.setAttribute("cx",s.x);p.el.setAttribute("cy",s.y);s.el.classList.add("on")}
+function step2(dt,t){
+  if(RM||!vis2)return;
+  const w=week,n=nTR(w),oc=occ(w);
+  if(P2.length<70){acc2+=(1.5+ss(11,36,w))*dt;
+    while(acc2>=1){acc2-=1;const y0=201+(Math.random()-0.5)*56;
+      mk(Math.random()<C.matFrac(w)?"p-t4":"p-t4f",4,[[14,y0],[110,201+(y0-201)*0.3],[150,201],[236,210],jit(286,222,9)],66,atD2)}}
+  /* objetivo: K receptores con T3 = ocupacion x numero. Con 1 o 2 receptores la fraccion se reparte en el tiempo:
+     tras cada union viene una pausa que deja la ocupacion media cerca de la medida. Al reproducir, el objetivo
+     se adelanta lo que tarda una T3 en llegar al receptor */
+  const fr=oc*n,wa=Math.min(40,w+(playing?2*speed:0)),free=[];let eff=0,bnd=0,K;
+  if(n<=2){cool2=Math.max(0,cool2-dt);K=fr>0&&cool2<=0?1:0}else K=Math.min(n,Math.round(occ(wa)*nTR(wa)),w<13.5?Math.max(1,Math.floor(0.27*n)):n);
+  SL.forEach(s=>{const on=s.rank<n;s.el.classList.toggle("hid",!on);s.el.classList.toggle("pre",on&&w<9);
+    if(!on){if(s.st)release(s);return}
+    if(s.st===3){s.t-=dt;s.b+=dt;if(s.t<=0){release(s);free.push(s);if(n<=2&&fr>0)cool2=Math.max(0,3*(1-fr)/fr-3);return}bnd++;if(s.t>2.5||n<=2)eff++}
+    else if(s.st===0)free.push(s);else eff++});
+  if(bnd>K&&(n>2||fr<=0)){let m=null;SL.forEach(s=>{if(s.st===3&&s.b>=1&&(!m||s.t<m.t))m=s});if(m&&m.t>0.3)m.t=0.3}
+  else if(eff<K&&free.length)free[Math.floor(Math.random()*free.length)].st=1;
+  if(eff>K){const c=SL.find(s=>s.st===1);if(c)c.st=0}
+  for(let i=P2.length-1;i>=0;i--){const p=P2[i];
+    if(p.fade){p.ft-=dt;p.el.setAttribute("opacity",Math.max(0,p.ft/p.fade));
+      if(p.drift){p.x+=p.drift[0]*dt;p.y+=p.drift[1]*dt;p.el.setAttribute("cx",p.x);p.el.setAttribute("cy",p.y)}
+      if(p.ft<=0){p.el.remove();P2.splice(i,1)}continue}
+    if(p.bound)continue;
+    if(p.hold>0){p.hold-=dt;if(p.hold<=0&&p.after){const f=p.after;p.after=null;f(p)}continue}
+    p.d+=p.v*dt;
+    if(p.d>=p.len){const e=p.pts[p.pts.length-1];p.x=e[0];p.y=e[1];p.el.setAttribute("cx",p.x);p.el.setAttribute("cy",p.y);
+      const f=p.done;p.done=null;if(f)f(p);else kill(p);continue}
+    let d=p.d,j=0;while(d>p.seg[j]&&j<p.seg.length-1){d-=p.seg[j];j++}
+    const a=p.pts[j],b=p.pts[j+1],f=d/p.seg[j],nx=-(b[1]-a[1])/p.seg[j],ny=(b[0]-a[0])/p.seg[j],o=3*Math.sin(p.ph+t*2.2)*Math.sin(Math.PI*p.d/p.len);
+    p.x=a[0]+(b[0]-a[0])*f+nx*o;p.y=a[1]+(b[1]-a[1])*f+ny*o;
+    p.el.setAttribute("cx",p.x);p.el.setAttribute("cy",p.y);
+    p.el.setAttribute("opacity",p.born?1:Math.min(1,p.d/12))}
+}
+function fit2(){const n=$("now2"),ids=["n2T","n2H","n2M"],keep=ids.map(i=>$(i).textContent);n.style.minHeight="";let mx=0;
+  S2.forEach(s=>{$("n2T").textContent=s.t;$("n2H").textContent=s.h;$("n2M").textContent=s.m;mx=Math.max(mx,n.offsetHeight)});
+  ids.forEach((i,k)=>$(i).textContent=keep[k]);n.style.minHeight=mx+"px"}
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(playing){week+=dt*0.6*speed;if(week>=40){week=40;playing=false}render()}
+  step(dt,now/1000);step2(dt,now/1000);requestAnimationFrame(loop);
+}
+$("play").addEventListener("click",()=>{if(!playing&&week>=40)week=4;playing=!playing;render()});
+$("rng").addEventListener("input",e=>{week=+e.target.value;playing=false;render()});
+$("spd").addEventListener("change",e=>{speed=+e.target.value});
+document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{week=+b.dataset.w;playing=false;render()}));
+function fitNow(){const n=$("now"),ids=["nT","nM","nP","nF"],keep=ids.map(i=>$(i).textContent);n.style.minHeight="";let mx=0;
+  STG.forEach(s=>{$("nT").textContent=s.t;$("nM").textContent=s.m;$("nP").textContent=s.p;$("nF").textContent=s.f;mx=Math.max(mx,n.offsetHeight)});
+  ids.forEach((i,k)=>$(i).textContent=keep[k]);n.style.minHeight=mx+"px"}
+let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>{fitNow();fit2()},150)});
+render();fitNow();fit2();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitNow();fit2()});requestAnimationFrame(loop);
+/* enlaces directos: #w=12 fija la semana y pausa; #s=cell lleva a una seccion (brain, cell, tissues, maternal, placenta, ata, sources) */
+function fromHash(){const q=new URLSearchParams(location.hash.slice(1)),w=parseFloat(q.get("w")),s=q.get("s");
+  if(w>=4&&w<=40){week=w;playing=false;render()}
+  const el=s?document.getElementById(s==="cell"?"cel":s):(w>=4&&w<=40?document.querySelector(".ctrl"):null);
+  if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),80)}
+addEventListener("hashchange",fromHash);fromHash();
+})();
+</script>
+
+<!-- Visit counter (GoatCounter). To enable it: replace CODE with the account code and remove these two comment lines.
+<script data-goatcounter="https://CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+</body>
+</html>
